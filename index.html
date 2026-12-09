@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f4" />
+  <title>Trọ quanh trường · WebGIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Trang chủ">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10.2 8.5-7 8.5 7v9.3a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1v-9.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20.5v-7h6v7M3 10l9 7 9-7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+      <span class="brand-copy"><strong>trọ quanh trường</strong><small>KHÁM PHÁ · SO SÁNH · TÌM NHÀ</small></span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span>DỮ LIỆU MINH HỌA</span><span class="avatar">SV</span></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="intro"><span class="eyebrow">BẢN ĐỒ NHÀ TRỌ · TP. HỒ CHÍ MINH</span><h1>Tìm chỗ ở,<br><span>gần trường hơn.</span></h1><p>Khám phá phòng trọ quanh Đại học Bách khoa — lọc vị trí, ngân sách và tiện ích trong một nơi.</p></div>
+      <div class="search-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Tìm theo tên, khu vực..." aria-label="Tìm phòng trọ"><kbd>⌘ K</kbd></div>
+      <section class="filters">
+        <div class="section-heading"><h2>Bộ lọc tìm kiếm</h2><button id="reset" class="text-button">Đặt lại</button></div>
+        <label class="field-label" for="price-range">Ngân sách tối đa <strong id="price-value">5 triệu</strong></label>
+        <input id="price-range" class="range" type="range" min="1" max="10" value="5" step="0.5">
+        <div class="range-caption"><span>1 triệu</span><span>10 triệu+</span></div>
+        <div class="filter-grid">
+          <label class="select-wrap"><span>Diện tích tối thiểu</span><select id="area-filter"><option value="0">Mọi diện tích</option><option value="15">15 m² trở lên</option><option value="20">20 m² trở lên</option><option value="25">25 m² trở lên</option><option value="30">30 m² trở lên</option></select><span class="select-chevron">⌄</span></label>
+          <label class="select-wrap"><span>Tình trạng phòng</span><select id="status-filter"><option value="all">Tất cả</option><option value="available">Còn phòng</option><option value="occupied">Đã thuê</option></select><span class="select-chevron">⌄</span></label>
+        </div>
+      </section>
+      <section class="analysis-card"><div class="analysis-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.7v4.2m8.3 4.1h-4.2m-4.1 8.3v-4.2m-8.3-4.1h4.2m4.1-4.2 2.6-2.6m.3 9.1 2.4 2.4m-9 0-2.5 2.5m0-12.1 2.4 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></div><div class="analysis-copy"><strong>Trong bán kính</strong><span>Khoảng cách từ trường</span></div><select id="radius-filter" aria-label="Bán kính từ trường"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option><option value="5">5 km</option></select></section>
+      <button id="bus-toggle" class="bus-card" aria-pressed="false"><span class="bus-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V17M5 13h14M8 20v-3m8 3v-3M7 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg></span><span class="bus-copy"><strong>Gần trạm xe buýt</strong><small>Trong vòng 300 m</small></span><span class="switch"><i></i></span></button>
+      <section class="stats-panel" aria-label="Tổng quan kết quả lọc">
+        <div class="stats-heading"><strong>TỔNG QUAN KẾT QUẢ</strong><span>Đang áp dụng bộ lọc</span></div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Phòng phù hợp</span><strong id="metric-count">—</strong></div>
+          <div class="stat-card"><span>Giá trung vị</span><strong id="metric-price">—</strong></div>
+          <div class="stat-card"><span>Cách trường trung vị</span><strong id="metric-distance">—</strong></div>
+          <div class="stat-card"><span>Gần trạm ≤ 300 m</span><strong id="metric-bus">—</strong></div>
+        </div>
+        <p class="stats-context" id="stats-context">Các chỉ số sẽ tính trên những phòng phù hợp với bộ lọc hiện tại.</p>
+      </section>
+      <div class="results-heading"><h2>Phòng phù hợp</h2><span id="result-count" class="count-pill">—</span></div>
+      <div id="listing-list" class="listing-list" aria-live="polite"></div>
+      <div class="data-note"><span>ⓘ</span><p><strong>Dữ liệu mô phỏng phục vụ học tập.</strong> Vị trí và thông tin phòng chưa được xác thực ngoài thực tế.</p></div>
+    </aside>
+
+    <section class="map-panel" aria-label="Bản đồ phòng trọ">
+      <div id="map"></div>
+      <div class="map-tools"><button id="heat-toggle" class="map-tool" aria-pressed="false"><span class="heat-dot">◉</span><span>Heatmap giá rẻ</span><span class="tool-switch"><i></i></span></button><span class="tool-divider"></span><button id="school-focus" class="icon-button" title="Về khu vực trường" aria-label="Về khu vực trường"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+      <div class="layer-control"><strong>LOẠI HÌNH HỌC</strong><label><input id="show-polygon" type="checkbox" checked> Vùng · phường</label><label><input id="show-lines" type="checkbox" checked> Đường · tuyến buýt</label><label><input id="ward-query" type="checkbox"> Truy vấn trong vùng phường</label></div>
+      <div class="map-legend"><div class="legend-title">CHÚ GIẢI</div><div class="legend-item"><span class="legend-dot available-dot"></span> Còn phòng <span class="legend-dot occupied-dot"></span> Đã thuê</div><div class="legend-item"><span class="legend-school">⌂</span> Trường đại học <span class="legend-bus">↗</span> Trạm xe buýt</div><div class="legend-scale"><span></span><span>500 m</span></div></div>
+      <div class="map-footer"><span><i class="map-live-dot"></i> BẢN ĐỒ TƯƠNG TÁC</span><span>OpenStreetMap · Leaflet</span></div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/proj4@2.12.1/dist/proj4.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
