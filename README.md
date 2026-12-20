@@ -24,7 +24,9 @@ Tạo bản Word có trang bìa, mục lục tự động và ảnh chụp giao 
 python build_report.py
 ```
 
-Lệnh tạo `bao_cao_hoan_thien.docx`. Mục lục Word có thể cần cập nhật lần đầu bằng `Ctrl+A`, rồi `F9`.
+Lệnh tạo/cập nhật `bao_cao.docx`. Mục lục Word có thể cần cập nhật lần đầu bằng `Ctrl+A`, rồi `F9`.
+
+Nếu máy chưa có thư viện tạo DOCX, cài một lần bằng `python -m pip install python-docx`.
 
 ## Các chức năng chính
 
@@ -33,6 +35,7 @@ Lệnh tạo `bao_cao_hoan_thien.docx`. Mục lục Word có thể cần cập n
 - Bật lọc phòng cách các trạm xe buýt không quá 300 m.
 - Bật/tắt lớp tuyến xe buýt và polygon khu vực; truy vấn điểm phòng nằm trong polygon.
 - Hiển thị heatmap tương đối cho các phòng mô phỏng còn trống có giá không quá 3 triệu đồng/tháng.
+- Xem tổng số phòng phù hợp, giá trung vị, khoảng cách trung vị tới trường và số phòng trong kết quả cách trạm không quá 300 m. Các chỉ số được tính trên bộ lọc hiện tại.
 
 ## Dữ liệu và hệ quy chiếu
 

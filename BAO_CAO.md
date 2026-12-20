@@ -674,11 +674,17 @@ Hình 7.1 minh họa bản đồ, bộ lọc và các chỉ số tổng quan tr�
 
 ![Hình 7.1. Giao diện WebGIS và các chỉ số trên tập kết quả đang lọc.](media/webgis-overview.png)
 
-### 7.3.2. Heatmap phòng giá thấp
+### 7.3.2. Tìm kiếm và lọc thuộc tính
 
-Hình 7.2 minh họa lớp heatmap khi bật trên bản đồ. Màu sắc thể hiện phân bố tương đối của các điểm phòng mẫu còn trống có giá thấp; không phải mật độ khảo sát thực tế.
+Hình 7.2 minh họa kết quả sau khi đặt ngân sách tối đa 2 triệu đồng/tháng và diện tích tối thiểu 15 m². Danh sách và các chỉ số tổng quan được tính lại theo bộ lọc đang chọn.
 
-![Hình 7.2. Heatmap các phòng trọ mô phỏng giá thấp.](media/webgis-heatmap.png)
+![Hình 7.2. Danh sách và thống kê sau khi áp dụng bộ lọc giá, diện tích.](media/webgis-filtered.png)
+
+### 7.3.3. Heatmap phòng giá thấp
+
+Hình 7.3 minh họa lớp heatmap khi bật trên bản đồ. Màu sắc thể hiện phân bố tương đối của các điểm phòng mẫu còn trống có giá thấp; không phải mật độ khảo sát thực tế.
+
+![Hình 7.3. Heatmap các phòng trọ mô phỏng giá thấp.](media/webgis-heatmap.png)
 
 ## 7.4. Đánh giá mức độ đáp ứng mục tiêu
 

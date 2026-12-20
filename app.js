@@ -159,7 +159,7 @@ function updateHeatmap() {
     const [lng, lat] = room.geometry.coordinates;
     return [lat, lng, Math.max(.25, (3.2 - room.properties.price) / 2.2)];
   });
-  heatLayer = L.heatLayer(cheapPoints, { radius: 38, blur: 24, minOpacity: .28, maxZoom: 17, max: 1, gradient: { .15: "#466e9b", .4: "#50a99c", .65: "#f1cf68", 1: "#e15c37" } }).addTo(map);
+  heatLayer = L.heatLayer(cheapPoints, { radius: 42, blur: 22, minOpacity: .42, maxZoom: 17, max: 1, gradient: { .15: "#466e9b", .4: "#50a99c", .65: "#f1cf68", 1: "#e15c37" } }).addTo(map);
 }
 
 function updateBusAnalysis() {
@@ -169,7 +169,7 @@ function updateBusAnalysis() {
   const stopIcon = L.divIcon({ className: "custom-pin", html: '<div class="bus-marker">↗</div>', iconSize: [25, 25], iconAnchor: [12, 12] });
   BUS_STOPS.forEach((stop) => {
     L.marker(stop.point, { icon: stopIcon, zIndexOffset: 300 }).bindPopup(`<div class="popup-title">${stop.name}</div><div class="popup-address">Trạm xe buýt minh họa</div>`).addTo(busLayer);
-    const circle = L.circle(stop.point, { radius: 300, color: "#df9653", weight: 1, opacity: .6, fillColor: "#e8a263", fillOpacity: .09, interactive: false });
+    const circle = L.circle(stop.point, { radius: 300, color: "#b86119", weight: 2, opacity: .9, fillColor: "#e69746", fillOpacity: .14, interactive: false });
     circle.addTo(map); busRadiusLayers.push(circle);
   });
   busLayer.addTo(map);
@@ -185,7 +185,7 @@ function updateSchoolBuffer() {
     const [lng, lat] = proj4("EPSG:32648", "EPSG:4326", [center[0] + radius * Math.sin(angle), center[1] + radius * Math.cos(angle)]);
     ring.push([lng, lat]);
   }
-  radiusCircle = L.geoJSON({ type: "Feature", properties: { analysis: "buffer", radius_m: radius, crs: "EPSG:32648" }, geometry: { type: "Polygon", coordinates: [ring] } }, { style: { color: "#347454", weight: 1.2, opacity: .5, dashArray: "5 6", fillColor: "#347454", fillOpacity: .035 }, interactive: false }).addTo(circleLayer);
+  radiusCircle = L.geoJSON({ type: "Feature", properties: { analysis: "buffer", radius_m: radius, crs: "EPSG:32648" }, geometry: { type: "Polygon", coordinates: [ring] } }, { style: { color: "#176347", weight: 3, opacity: .96, fillColor: "#25835f", fillOpacity: .075 }, interactive: false }).addTo(circleLayer);
 }
 
 $("#price-range").addEventListener("input", render);
@@ -217,7 +217,7 @@ fetch("data/transport-areas.geojson").then((response) => { if (!response.ok) thr
   const ward = data.features.find((feature) => feature.geometry?.type === "Polygon");
   if (ward) {
     wardRing = ward.geometry.coordinates[0];
-    geometryLayers.ward = L.geoJSON(ward, { style: { color: "#809b79", weight: 1.5, opacity: .75, dashArray: "4 5", fillColor: "#9ab38c", fillOpacity: .12 }, onEachFeature: (feature, layer) => layer.bindPopup(`<div class="popup-title">${feature.properties.name}</div><div class="popup-address">Ranh giới phường minh họa · EPSG:4326</div>`) }).addTo(map);
+    geometryLayers.ward = L.geoJSON(ward, { style: { color: "#72506b", weight: 3, opacity: .96, dashArray: "8 5", fillColor: "#a98da2", fillOpacity: .11 }, onEachFeature: (feature, layer) => layer.bindPopup(`<div class="popup-title">${feature.properties.name}</div><div class="popup-address">Ranh giới phường minh họa · EPSG:4326</div>`) }).addTo(map);
   }
   if (routes.length) {
     geometryLayers.route = L.geoJSON({ type: "FeatureCollection", features: routes }, { style: { color: "#547da0", weight: 3, opacity: .76, dashArray: "7 5" }, onEachFeature: (feature, layer) => layer.bindPopup(`<div class="popup-title">${feature.properties.name}</div><div class="popup-address">Tuyến buýt minh họa · dữ liệu đường</div>`) }).addTo(map);

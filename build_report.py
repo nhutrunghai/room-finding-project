@@ -13,9 +13,9 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "BAO_CAO.md"
-OUTPUT = ROOT / "bao_cao_hoan_thien.docx"
+OUTPUT = ROOT.parent / "word_baocao" / "bao_cao.docx"
 TITLE = "Xây dựng hệ thống WebGIS hỗ trợ tìm kiếm và phân tích mật độ nhà trọ quanh khu vực trường đại học"
-GREEN = (35, 86, 61)
+BLACK = (0, 0, 0)
 
 
 def set_style_font(style, name="Times New Roman", size=13, bold=None, color=None):
@@ -166,7 +166,7 @@ def add_table(document, markdown_rows):
                 run.font.size = Pt(10)
                 if row_index == 0:
                     run.bold = True
-                    run.font.color.rgb = RGBColor(*GREEN)
+                    run.font.color.rgb = RGBColor(*BLACK)
             if row_index == 0:
                 set_cell_shading(cell, "E7F0E9")
             set_cell_borders(cell)
@@ -185,7 +185,7 @@ def add_cover(document):
     run.bold = True
     run.font.name = "Times New Roman"
     run.font.size = Pt(16)
-    run.font.color.rgb = RGBColor(*GREEN)
+    run.font.color.rgb = RGBColor(*BLACK)
     p = document.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.first_line_indent = Cm(0)
@@ -252,9 +252,14 @@ def build():
     normal.paragraph_format.space_after = Pt(6)
     normal.paragraph_format.first_line_indent = Cm(1)
     normal.paragraph_format.widow_control = True
+    title_style = document.styles["Title"]
+    set_style_font(title_style, size=16, bold=True, color=BLACK)
+    title_style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title_style.paragraph_format.first_line_indent = Cm(0)
+    title_style.paragraph_format.space_after = Pt(16)
     for name, size in (("Heading 1", 16), ("Heading 2", 14), ("Heading 3", 13)):
         style = document.styles[name]
-        set_style_font(style, size=size, bold=True, color=GREEN)
+        set_style_font(style, size=size, bold=True, color=BLACK)
         style.paragraph_format.keep_with_next = True
         style.paragraph_format.first_line_indent = Cm(0)
         style.paragraph_format.space_before = Pt(12)
@@ -294,7 +299,7 @@ def build():
     first_header.text = ""
 
     add_cover(document)
-    toc_title = document.add_paragraph(style="Heading 1")
+    toc_title = document.add_paragraph(style="Title")
     toc_title.paragraph_format.page_break_before = False
     toc_title.add_run("MỤC LỤC")
     add_toc_field(document)
@@ -305,8 +310,6 @@ def build():
     note_run = note.add_run("Nếu mục lục chưa tự cập nhật trong Microsoft Word, nhấn Ctrl+A rồi F9.")
     note_run.italic = True
     note_run.font.size = Pt(9)
-    document.add_page_break()
-
     in_code = False
     code_lines = []
     i = 0
@@ -325,6 +328,9 @@ def build():
                 p.paragraph_format.space_before = Pt(3)
                 p.paragraph_format.space_after = Pt(8)
                 p.paragraph_format.line_spacing = 1.05
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p.paragraph_format.keep_together = True
+                p.paragraph_format.widow_control = False
                 shading = OxmlElement("w:shd")
                 shading.set(qn("w:fill"), "F3F5F3")
                 p._p.get_or_add_pPr().append(shading)
@@ -383,7 +389,7 @@ def build():
             continue
         if text.startswith("### "):
             p = document.add_paragraph(style="Heading 3")
-            if text.startswith("### 7.3.2."):
+            if text.startswith("### 7.3.2.") or text.startswith("### 7.3.3."):
                 p.paragraph_format.page_break_before = True
             add_inline(p, text[4:].strip())
             i += 1
@@ -431,6 +437,7 @@ def build():
     document.core_properties.title = TITLE
     document.core_properties.subject = "Báo cáo đề tài WebGIS"
     document.core_properties.language = "vi-VN"
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     document.save(OUTPUT)
     check = Document(OUTPUT)
     print(f"Built {OUTPUT.name}: {len(check.paragraphs)} paragraphs, {len(check.tables)} tables, {len(check.inline_shapes)} images.")
