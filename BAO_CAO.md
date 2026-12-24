@@ -6,7 +6,7 @@ Nhu cầu tìm kiếm chỗ ở phù hợp là một trong những vấn đề t
 
 Hệ thống thông tin địa lý trên nền tảng Web (WebGIS) cho phép tổ chức, hiển thị và truy vấn dữ liệu gắn với vị trí địa lý thông qua trình duyệt. Khi kết hợp dữ liệu phòng trọ với bản đồ, người dùng có thể quan sát mối liên hệ giữa giá thuê, vị trí, trường đại học và giao thông công cộng; đồng thời lọc các phòng theo tiêu chí cụ thể. Các phép phân tích không gian như vùng đệm quanh trường, vùng phục vụ quanh trạm xe buýt và bản đồ nhiệt cũng giúp thể hiện mức độ tập trung của các phòng trọ trong khu vực nghiên cứu.
 
-Từ nhu cầu thực tế đó, đề tài **“Xây dựng hệ thống WebGIS hỗ trợ tìm kiếm và phân tích mật độ nhà trọ quanh khu vực trường đại học”** được lựa chọn. Đề tài tập trung xây dựng một ứng dụng WebGIS tương tác, sử dụng khu vực Đại học Bách khoa – Đại học Quốc gia Thành phố Hồ Chí Minh làm khu vực minh họa. Sản phẩm hướng đến việc trình bày cách tổ chức dữ liệu không gian, thực hiện truy vấn và trực quan hóa kết quả trên nền bản đồ web.
+Từ nhu cầu thực tế đó, đề tài **“Xây dựng hệ thống WebGIS hỗ trợ tìm kiếm và phân tích mật độ nhà trọ quanh khu vực trường đại học”** được lựa chọn. Đề tài tập trung xây dựng một ứng dụng WebGIS tương tác, sử dụng khu vực Trường Đại học Điện lực, đường Hoàng Quốc Việt, Hà Nội làm khu vực minh họa. Sản phẩm hướng đến việc trình bày cách tổ chức dữ liệu không gian, thực hiện truy vấn và trực quan hóa kết quả trên nền bản đồ web.
 
 ## 2. Mục tiêu nghiên cứu
 
@@ -32,7 +32,7 @@ Xây dựng hệ thống WebGIS hỗ trợ tìm kiếm, hiển thị và thực 
 
 ### 3.2. Phạm vi không gian
 
-Khu vực minh họa là vùng lân cận Đại học Bách khoa – Đại học Quốc gia Thành phố Hồ Chí Minh, cơ sở đường Lý Thường Kiệt, Thành phố Hồ Chí Minh. Ứng dụng cho phép thay đổi bán kính phân tích quanh trường để minh họa việc lựa chọn đối tượng theo khoảng cách.
+Khu vực minh họa là vùng lân cận Trường Đại học Điện lực, địa chỉ 236 Hoàng Quốc Việt, Hà Nội. Ứng dụng cho phép thay đổi bán kính phân tích quanh trường để minh họa việc lựa chọn đối tượng theo khoảng cách.
 
 ### 3.3. Phạm vi nội dung
 
@@ -141,7 +141,7 @@ Các bản đồ trực tuyến thông dụng hỗ trợ tra cứu địa điể
 
 ## 1.5. Phạm vi và giới hạn của hệ thống
 
-Hệ thống hiện là ứng dụng WebGIS tĩnh chạy qua máy chủ web cục bộ. Dữ liệu được đọc từ các tệp GeoJSON trong dự án và các thao tác lọc, phân tích được thực hiện ở phía trình duyệt. Ứng dụng tập trung vào một khu vực minh họa quanh Đại học Bách khoa – ĐHQG TP.HCM.
+Hệ thống hiện là ứng dụng WebGIS tĩnh chạy qua máy chủ web cục bộ. Dữ liệu được đọc từ các tệp GeoJSON trong dự án và các thao tác lọc, phân tích được thực hiện ở phía trình duyệt. Ứng dụng tập trung vào khu vực minh họa quanh Trường Đại học Điện lực, Hoàng Quốc Việt, Hà Nội.
 
 Dữ liệu phòng trọ, trạm xe buýt, tuyến xe buýt và polygon khu vực hiện có tính chất mô phỏng. Vì vậy, số lượng phòng nằm trong vùng, vị trí các cụm trên heatmap và khả năng tiếp cận trạm chỉ chứng minh luồng xử lý của ứng dụng; các kết quả này không được dùng để kết luận về hiện trạng thực tế. Hệ thống cũng chưa có cơ sở dữ liệu trực tuyến, tài khoản người dùng, chức năng đăng tin, kiểm chứng tin hoặc cập nhật tự động.
 
@@ -195,7 +195,7 @@ Leaflet nhận tọa độ địa lý dạng vĩ độ, kinh độ để xác đ
 
 ### 2.4.3. EPSG:32648 cho phép tính theo mét
 
-Để tính khoảng cách trong khu vực Thành phố Hồ Chí Minh, ứng dụng chuyển tọa độ từ EPSG:4326 sang **WGS 84 / UTM zone 48N, EPSG:32648** bằng thư viện Proj4js. UTM biểu diễn vị trí trên mặt phẳng theo đơn vị mét, phù hợp hơn cho các phép tính cục bộ như khoảng cách và tạo vùng đệm.
+Để tính khoảng cách trong khu vực Hà Nội, ứng dụng chuyển tọa độ từ EPSG:4326 sang **WGS 84 / UTM zone 48N, EPSG:32648** bằng thư viện Proj4js. UTM biểu diễn vị trí trên mặt phẳng theo đơn vị mét, phù hợp hơn cho các phép tính cục bộ như khoảng cách và tạo vùng đệm.
 
 Ứng dụng tính khoảng cách Euclid trên tọa độ UTM cho truy vấn khoảng cách đến trường và trạm xe buýt. Đây là phép đo phẳng trong hệ chiếu đã chọn; sai số chiếu trong phạm vi nghiên cứu nhỏ so với độ chính xác của dữ liệu mô phỏng. Nếu sử dụng dữ liệu VN-2000, cần xác định đúng datum, kinh tuyến trục, múi chiếu và tham số chuyển đổi từ nguồn dữ liệu. Không thể chỉ đổi mã EPSG hoặc gán nhãn CRS để thay thế cho phép chuyển đổi.
 
@@ -217,7 +217,7 @@ Ví dụ rút gọn của một phòng trọ:
   },
   "geometry": {
     "type": "Point",
-    "coordinates": [106.6588, 10.7724]
+    "coordinates": [105.7859, 21.0472]
   }
 }
 ```
@@ -271,7 +271,7 @@ Chương này đã trình bày mô hình GIS/WebGIS, ba loại hình học vecto
 
 ## 3.1. Khu vực nghiên cứu
 
-Khu vực minh họa của đề tài nằm quanh Đại học Bách khoa – Đại học Quốc gia Thành phố Hồ Chí Minh, cơ sở đường Lý Thường Kiệt, Thành phố Hồ Chí Minh. Điểm trường được sử dụng làm tâm cho truy vấn khoảng cách và tạo vùng đệm. Các phòng trọ mẫu được phân bố trong một phạm vi lân cận để trình diễn bộ lọc và phân tích.
+Khu vực minh họa của đề tài nằm quanh Trường Đại học Điện lực, địa chỉ 236 Hoàng Quốc Việt, Hà Nội. Điểm trường được sử dụng làm tâm cho truy vấn khoảng cách và tạo vùng đệm. Các phòng trọ mô phỏng được phân bố trong một phạm vi lân cận để trình diễn bộ lọc và phân tích.
 
 Phạm vi bản đồ nền có thể thay đổi theo thao tác zoom và pan. Phạm vi truy vấn phòng được xác định bằng bán kính người dùng chọn trên giao diện, gồm 1, 2, 3 hoặc 5 km. Đây là phạm vi xử lý của ứng dụng, không phải ranh giới hành chính hoặc ranh giới khảo sát chính thức.
 
@@ -529,7 +529,7 @@ Polygon trong dự án là hình học minh họa, không phải ranh giới hà
 
 ## 5.7. Hiển thị kết quả truy vấn
 
-Mỗi kết quả có tên phòng, trạng thái, địa chỉ, giá thuê, diện tích và khoảng cách tới trường. Marker trên bản đồ dùng nhãn giá để hỗ trợ so sánh nhanh. Khi người dùng chọn thẻ phòng, bản đồ pan đến vị trí tương ứng và mở popup. Chọn marker cũng làm nổi bật thẻ phòng trong danh sách.
+Mỗi kết quả có tên phòng, trạng thái, địa chỉ, giá thuê, diện tích và khoảng cách tới trường. Liên kết địa chỉ mở vị trí phòng trong Google Maps; popup có liên kết xem vị trí và yêu cầu chỉ đường đi bộ đến phòng. Danh sách có thể sắp xếp theo giá thấp, khoảng cách tới trường hoặc diện tích lớn. Người dùng có thể chọn tối đa ba phòng để đối chiếu đồng thời giá thuê, diện tích, khoảng cách, tình trạng và khả năng gần trạm mẫu. Biểu đồ cột phân nhóm giá được tính lại theo tập kết quả sau khi áp dụng bộ lọc. Marker trên bản đồ dùng nhãn giá để hỗ trợ so sánh nhanh. Khi người dùng chọn phần còn lại của thẻ phòng, bản đồ pan đến vị trí tương ứng và mở popup. Chọn marker cũng làm nổi bật thẻ phòng trong danh sách. Tọa độ phòng và thuộc tính đều là dữ liệu mô phỏng.
 
 Bộ đếm trên giao diện cho biết số phòng thỏa mãn bộ lọc hiện tại. Khối thống kê bổ sung tổng số phòng trong buffer trường, số phòng trong buffer trạm và số kết quả của truy vấn hiện tại. Các con số này được tính trực tiếp từ tập dữ liệu mô phỏng đã nạp.
 
@@ -546,6 +546,7 @@ Nút “Đặt lại” xóa từ khóa và đưa các điều khiển về tr�
 5. Bật lọc gần trạm xe buýt để áp dụng truy vấn khoảng cách 300 m.
 6. Bật lớp đường, vùng và tùy chọn truy vấn trong polygon để minh họa đủ hình học và truy vấn theo vùng.
 7. Chọn một thẻ phòng để xem vị trí và thông tin popup.
+8. Đổi tiêu chí sắp xếp, chọn hai hoặc ba thẻ để so sánh, rồi quan sát biểu đồ giá thay đổi theo bộ lọc.
 
 ## 5.10. Giới hạn chức năng truy vấn
 
@@ -667,6 +668,7 @@ Có thể dùng tiện ích Live Server của Visual Studio Code thay thế. Kh�
 7. Bật “Truy vấn trong vùng phường” để minh họa phép kiểm tra điểm trong polygon.
 8. Bật “Heatmap giá rẻ” để quan sát phân bố tương đối của các phòng mẫu còn trống có giá thấp.
 9. Chọn một phòng trên danh sách để xem popup và vị trí trên bản đồ.
+10. Thử ba tiêu chí sắp xếp, chọn từ hai đến ba phòng để đối chiếu và quan sát biểu đồ phân bố giá.
 
 ### 7.3.1. Giao diện và thống kê kết quả
 
@@ -676,13 +678,13 @@ Hình 7.1 minh họa bản đồ, bộ lọc và các chỉ số tổng quan tr�
 
 ### 7.3.2. Tìm kiếm và lọc thuộc tính
 
-Hình 7.2 minh họa kết quả sau khi đặt ngân sách tối đa 2 triệu đồng/tháng và diện tích tối thiểu 15 m². Danh sách và các chỉ số tổng quan được tính lại theo bộ lọc đang chọn.
+Hình 7.2 minh họa danh sách đã sắp xếp theo khoảng cách và bảng đối chiếu hai phòng. Bảng so sánh giá, diện tích, khoảng cách đến trường, tình trạng và gần trạm mẫu.
 
-![Hình 7.2. Danh sách và thống kê sau khi áp dụng bộ lọc giá, diện tích.](media/webgis-filtered.png)
+![Hình 7.2. Sắp xếp và so sánh hai phòng trọ.](media/webgis-filtered.png)
 
 ### 7.3.3. Heatmap phòng giá thấp
 
-Hình 7.3 minh họa lớp heatmap khi bật trên bản đồ. Màu sắc thể hiện phân bố tương đối của các điểm phòng mẫu còn trống có giá thấp; không phải mật độ khảo sát thực tế.
+Hình 7.3 minh họa lớp heatmap khi bật trên bản đồ. Biểu đồ phân bố giá phía danh sách tổng hợp số phòng theo năm khoảng giá và thay đổi cùng các bộ lọc; heatmap thể hiện phân bố tương đối của các điểm phòng mẫu còn trống có giá thấp, không phải mật độ khảo sát thực tế.
 
 ![Hình 7.3. Heatmap các phòng trọ mô phỏng giá thấp.](media/webgis-heatmap.png)
 

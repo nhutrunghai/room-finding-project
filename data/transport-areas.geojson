@@ -1,10 +1,131 @@
 {
   "type": "FeatureCollection",
-  "name": "tuyen_buýt_va_phuong_minh_hoa",
-  "description": "Lớp đường tuyến buýt và polygon phường mô phỏng để minh họa đủ hình học điểm, đường, vùng. Không phải dữ liệu địa giới hay GTFS chính thức.",
+  "name": "tuyen_bu?t_va_khu_vuc_mo_phong_epu",
+  "description": "Hai tuyen va mot polygon mo phong quanh EPU; khong phai du lieu giao thong hay ranh gioi chinh thuc.",
   "features": [
-    {"type":"Feature","properties":{"id":"BUS-LTK","name":"Tuyến buýt minh họa · Lý Thường Kiệt","kind":"bus_route","source":"simulated"},"geometry":{"type":"LineString","coordinates":[[106.6410,10.7739],[106.6480,10.7735],[106.6550,10.7732],[106.6612,10.7732],[106.6680,10.7730],[106.6750,10.7732],[106.6820,10.7735]]}},
-    {"type":"Feature","properties":{"id":"BUS-THANHTHAI","name":"Tuyến buýt minh họa · Thành Thái","kind":"bus_route","source":"simulated"},"geometry":{"type":"LineString","coordinates":[[106.6688,10.7610],[106.6687,10.7680],[106.6688,10.7773],[106.6689,10.7840]]}},
-    {"type":"Feature","properties":{"id":"WARD-14","name":"Khu vực phường 14 · ranh giới mô phỏng","kind":"ward_boundary","source":"simulated"},"geometry":{"type":"Polygon","coordinates":[[[106.6500,10.7650],[106.6640,10.7645],[106.6720,10.7690],[106.6740,10.7770],[106.6680,10.7830],[106.6570,10.7840],[106.6490,10.7790],[106.6475,10.7720],[106.6500,10.7650]]]}}
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BUS-LTK",
+        "name": "Tuy?n xe bu?t m? ph?ng quanh Ho?ng Qu?c Vi?t",
+        "kind": "bus_route",
+        "source": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            105.7675254,
+            21.0486589
+          ],
+          [
+            105.7748936,
+            21.0482589
+          ],
+          [
+            105.7822618,
+            21.0479589
+          ],
+          [
+            105.7887879,
+            21.0479589
+          ],
+          [
+            105.7959456,
+            21.0477589
+          ],
+          [
+            105.8033138,
+            21.0479589
+          ],
+          [
+            105.810682,
+            21.0482589
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "BUS-THANHTHAI",
+        "name": "Tuy?n xe bu?t m? ph?ng quanh Ho?ng Qu?c Vi?t",
+        "kind": "bus_route",
+        "source": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            105.7967877,
+            21.0357589
+          ],
+          [
+            105.7966824,
+            21.0427589
+          ],
+          [
+            105.7967877,
+            21.0520589
+          ],
+          [
+            105.796893,
+            21.0587589
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "WARD-14",
+        "name": "Polygon khu v?c m? ph?ng quanh EPU",
+        "kind": "ward_boundary",
+        "source": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              105.7769988,
+              21.0397589
+            ],
+            [
+              105.7917352,
+              21.0392589
+            ],
+            [
+              105.800156,
+              21.0437589
+            ],
+            [
+              105.8022612,
+              21.0517589
+            ],
+            [
+              105.7959456,
+              21.0577589
+            ],
+            [
+              105.784367,
+              21.0587589
+            ],
+            [
+              105.7759462,
+              21.0537589
+            ],
+            [
+              105.7743673,
+              21.0467589
+            ],
+            [
+              105.7769988,
+              21.0397589
+            ]
+          ]
+        ]
+      }
+    }
   ]
 }

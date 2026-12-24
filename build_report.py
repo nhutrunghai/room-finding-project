@@ -211,7 +211,7 @@ def add_cover(document):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.first_line_indent = Cm(0)
     p.paragraph_format.space_before = Pt(20)
-    run = p.add_run("Khu vực minh họa: Đại học Bách khoa – ĐHQG TP. Hồ Chí Minh")
+    run = p.add_run("Khu vực minh họa: Trường Đại học Điện lực, Hoàng Quốc Việt, Hà Nội")
     run.font.size = Pt(12)
     p = document.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER

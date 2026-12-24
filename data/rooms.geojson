@@ -1,57 +1,957 @@
 {
   "type": "FeatureCollection",
-  "name": "phong_tro_minh_hoa",
-  "description": "50 vị trí phòng trọ mô phỏng quanh Đại học Bách khoa TP.HCM; tọa độ ngẫu nhiên phục vụ minh họa, không phải địa chỉ thực tế đã xác minh.",
+  "name": "phong_tro_mo_phong_truong_dai_hoc_dien_luc",
+  "description": "50 diem phong tro mo phong quanh Truong Dai hoc Dien luc, Hoang Quoc Viet, Ha Noi; khong phai tin dang that.",
   "features": [
-    {"type":"Feature","properties":{"id":"PT001","name":"Phòng trọ hẻm Lý Thường Kiệt","address":"Hẻm 268 Lý Thường Kiệt, P.14","price":2.2,"area":18,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6588,10.7724]}},
-    {"type":"Feature","properties":{"id":"PT002","name":"Phòng ban công thoáng","address":"Đường Lý Thường Kiệt, P.14","price":3.5,"area":25,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6605,10.7732]}},
-    {"type":"Feature","properties":{"id":"PT003","name":"Phòng khép kín gần trường","address":"Hẻm 284 Lý Thường Kiệt, P.14","price":2.8,"area":20,"status":"occupied","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6621,10.7708]}},
-    {"type":"Feature","properties":{"id":"PT004","name":"Studio mini đủ nội thất","address":"Đường Tô Hiến Thành, P.14","price":4.8,"area":28,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6562,10.7736]}},
-    {"type":"Feature","properties":{"id":"PT005","name":"Phòng có gác sạch sẽ","address":"Hẻm 654 Cách Mạng Tháng 8, P.11","price":2.4,"area":19,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6651,10.7739]}},
-    {"type":"Feature","properties":{"id":"PT006","name":"Phòng rộng cửa sổ lớn","address":"Đường Thành Thái, P.14","price":3.2,"area":26,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6574,10.7686]}},
-    {"type":"Feature","properties":{"id":"PT007","name":"Phòng tiện nghi giá tốt","address":"Hẻm 266 Lý Thường Kiệt, P.14","price":2.6,"area":22,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6591,10.7753]}},
-    {"type":"Feature","properties":{"id":"PT008","name":"Phòng trọ yên tĩnh","address":"Đường Bắc Hải, P.15","price":3.8,"area":27,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6544,10.7691]}},
-    {"type":"Feature","properties":{"id":"PT009","name":"Phòng gác lửng có cửa sổ","address":"Hẻm 92 Thành Thái, P.12","price":2.1,"area":17,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6637,10.7678]}},
-    {"type":"Feature","properties":{"id":"PT010","name":"Căn hộ mini 1 phòng ngủ","address":"Đường Tô Hiến Thành, P.13","price":5.2,"area":34,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6532,10.7756]}},
-    {"type":"Feature","properties":{"id":"PT011","name":"Phòng trọ thoáng mát","address":"Hẻm 370 Lý Thường Kiệt, P.14","price":2.3,"area":20,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6613,10.7771]}},
-    {"type":"Feature","properties":{"id":"PT012","name":"Phòng đầy đủ tiện ích","address":"Đường Nguyễn Kim, P.6","price":3.6,"area":24,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6683,10.7714]}},
-    {"type":"Feature","properties":{"id":"PT013","name":"Phòng mới sửa có gác","address":"Hẻm 287 Cách Mạng Tháng 8, P.12","price":2.7,"area":21,"status":"occupied","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6493,10.7722]}},
-    {"type":"Feature","properties":{"id":"PT014","name":"Phòng cửa sổ hướng sáng","address":"Đường Thành Thái, P.12","price":3.1,"area":23,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6692,10.7681]}},
-    {"type":"Feature","properties":{"id":"PT015","name":"Phòng khép kín có gác","address":"Hẻm 416 Lý Thường Kiệt, P.14","price":1.9,"area":16,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6557,10.7785]}},
-    {"type":"Feature","properties":{"id":"PT016","name":"Phòng rộng cho hai người","address":"Đường Sư Vạn Hạnh, P.12","price":4.1,"area":30,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6475,10.7689]}},
-    {"type":"Feature","properties":{"id":"PT017","name":"Phòng trọ gần chợ","address":"Hẻm 34 Bắc Hải, P.15","price":2.5,"area":22,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6508,10.7778]}},
-    {"type":"Feature","properties":{"id":"PT018","name":"Studio có nội thất cơ bản","address":"Đường Lê Đại Hành, P.11","price":4.5,"area":29,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6718,10.7733]}},
-    {"type":"Feature","properties":{"id":"PT019","name":"Phòng giá sinh viên","address":"Hẻm 14 Thành Thái, P.12","price":1.8,"area":15,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6579,10.7641]}},
-    {"type":"Feature","properties":{"id":"PT020","name":"Phòng ban công đón nắng","address":"Đường Tô Hiến Thành, P.15","price":3.7,"area":27,"status":"occupied","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6659,10.7794]}},
-    {"type":"Feature","properties":{"id":"PT021","name":"Phòng trọ mới, sạch đẹp","address":"Hẻm 268 Lý Thường Kiệt, P.14","price":2.9,"area":21,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6601,10.7695]}},
-    {"type":"Feature","properties":{"id":"PT022","name":"Phòng rộng có gác lửng","address":"Đường Hòa Hưng, P.13","price":3.3,"area":25,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6501,10.7668]}},
-    {"type":"Feature","properties":{"id":"PT023","name":"Phòng khép kín thoáng","address":"Hẻm 105 Tô Hiến Thành, P.13","price":2.4,"area":20,"status":"occupied","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6713,10.7798]}},
-    {"type":"Feature","properties":{"id":"PT024","name":"Căn hộ mini ban công","address":"Đường Sư Vạn Hạnh, P.9","price":5.8,"area":38,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6446,10.7744]}},
-    {"type":"Feature","properties":{"id":"PT025","name":"Phòng gác lửng giá hợp lý","address":"Hẻm 416 Lý Thường Kiệt, P.14","price":2.0,"area":17,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6629,10.7808]}},
-    {"type":"Feature","properties":{"id":"PT026","name":"Phòng có cửa sổ lớn","address":"Đường Lê Đại Hành, P.11","price":3.4,"area":24,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6741,10.7662]}},
-    {"type":"Feature","properties":{"id":"PT027","name":"Phòng trọ yên tĩnh có gác","address":"Hẻm 290 Cách Mạng Tháng 8, P.12","price":2.6,"area":22,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6465,10.7774]}},
-    {"type":"Feature","properties":{"id":"PT028","name":"Phòng đủ nội thất cơ bản","address":"Đường Nguyễn Kim, P.7","price":4.3,"area":28,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6754,10.7702]}},
-    {"type":"Feature","properties":{"id":"PT029","name":"Phòng mới có máy lạnh","address":"Hẻm 654 Cách Mạng Tháng 8, P.11","price":3.0,"area":20,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6482,10.7636]}},
-    {"type":"Feature","properties":{"id":"PT030","name":"Phòng trọ gần tuyến xe buýt","address":"Đường Bắc Hải, P.15","price":2.7,"area":23,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6681,10.7812]}},
-    {"type":"Feature","properties":{"id":"PT031","name":"Studio mini khu dân cư","address":"Đường Thành Thái, P.14","price":4.0,"area":26,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6529,10.7711]}},
-    {"type":"Feature","properties":{"id":"PT032","name":"Phòng gác lửng thoáng mát","address":"Hẻm 370 Lý Thường Kiệt, P.14","price":2.2,"area":18,"status":"occupied","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6647,10.7683]}},
-    {"type":"Feature","properties":{"id":"PT033","name":"Phòng trọ giá tốt cho sinh viên","address":"Đường Hòa Hưng, P.13","price":1.7,"area":16,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6437,10.7708]}},
-    {"type":"Feature","properties":{"id":"PT034","name":"Phòng có gác gần tiện ích","address":"Hẻm 92 Thành Thái, P.12","price":2.8,"area":21,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6764,10.7647]}},
-    {"type":"Feature","properties":{"id":"PT035","name":"Căn hộ mini sáng thoáng","address":"Đường Tô Hiến Thành, P.15","price":5.0,"area":33,"status":"occupied","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6426,10.7791]}},
-    {"type":"Feature","properties":{"id":"PT036","name":"Phòng trọ gần cổng trường","address":"Hẻm 284 Lý Thường Kiệt, P.14","price":2.5,"area":20,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6568,10.7661]}},
-    {"type":"Feature","properties":{"id":"PT037","name":"Phòng rộng có cửa sổ","address":"Đường Sư Vạn Hạnh, P.10","price":3.9,"area":27,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6781,10.7779]}},
-    {"type":"Feature","properties":{"id":"PT038","name":"Phòng khép kín sạch sẽ","address":"Hẻm 266 Lý Thường Kiệt, P.14","price":2.3,"area":19,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6674,10.7762]}},
-    {"type":"Feature","properties":{"id":"PT039","name":"Phòng nội thất cơ bản","address":"Đường Nguyễn Kim, P.6","price":3.6,"area":24,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6405,10.7697]}},
-    {"type":"Feature","properties":{"id":"PT040","name":"Phòng gác lửng riêng tư","address":"Hẻm 34 Bắc Hải, P.15","price":2.0,"area":17,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6727,10.7642]}},
-    {"type":"Feature","properties":{"id":"PT041","name":"Phòng trọ thoáng gần trường","address":"Đường Lý Thường Kiệt, P.14","price":2.7,"area":22,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6546,10.7799]}},
-    {"type":"Feature","properties":{"id":"PT042","name":"Phòng tiện nghi, lối đi riêng","address":"Đường Thành Thái, P.12","price":3.2,"area":24,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6441,10.7664]}},
-    {"type":"Feature","properties":{"id":"PT043","name":"Phòng cho thuê giá mềm","address":"Hẻm 105 Tô Hiến Thành, P.13","price":1.9,"area":18,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6792,10.7727]}},
-    {"type":"Feature","properties":{"id":"PT044","name":"Studio có bếp riêng","address":"Đường Tô Hiến Thành, P.14","price":4.7,"area":31,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6596,10.7818]}},
-    {"type":"Feature","properties":{"id":"PT045","name":"Phòng có gác gần chợ","address":"Hẻm 287 Cách Mạng Tháng 8, P.12","price":2.4,"area":20,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6398,10.7757]}},
-    {"type":"Feature","properties":{"id":"PT046","name":"Phòng trọ mới sơn sửa","address":"Đường Bắc Hải, P.15","price":2.9,"area":23,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6758,10.7804]}},
-    {"type":"Feature","properties":{"id":"PT047","name":"Phòng khép kín, có gác","address":"Hẻm 268 Lý Thường Kiệt, P.14","price":2.1,"area":18,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6498,10.7702]}},
-    {"type":"Feature","properties":{"id":"PT048","name":"Phòng rộng khu vực an ninh","address":"Đường Hòa Hưng, P.13","price":3.5,"area":26,"status":"occupied","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6811,10.7686]}},
-    {"type":"Feature","properties":{"id":"PT049","name":"Phòng giá tốt gần bến xe buýt","address":"Đường Lê Đại Hành, P.11","price":2.6,"area":21,"status":"available","busNearby":true},"geometry":{"type":"Point","coordinates":[106.6387,10.7671]}},
-    {"type":"Feature","properties":{"id":"PT050","name":"Phòng mới, có cửa sổ lớn","address":"Hẻm 290 Cách Mạng Tháng 8, P.12","price":3.1,"area":24,"status":"available","busNearby":false},"geometry":{"type":"Point","coordinates":[106.6804,10.7791]}}
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT001",
+        "name": "Phòng trọ mô phỏng PT001",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT001",
+        "price": 2.2,
+        "area": 18,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7862617,
+          21.0471589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT002",
+        "name": "Phòng trọ mô phỏng PT002",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT002",
+        "price": 3.5,
+        "area": 25,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7880511,
+          21.0479589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT003",
+        "name": "Phòng trọ mô phỏng PT003",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT003",
+        "price": 2.8,
+        "area": 20,
+        "status": "occupied",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7897353,
+          21.0455589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT004",
+        "name": "Phòng trọ mô phỏng PT004",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT004",
+        "price": 4.8,
+        "area": 28,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7835249,
+          21.0483589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT005",
+        "name": "Phòng trọ mô phỏng PT005",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT005",
+        "price": 2.4,
+        "area": 19,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7928931,
+          21.0486589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT006",
+        "name": "Phòng trọ mô phỏng PT006",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT006",
+        "price": 3.2,
+        "area": 26,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7847881,
+          21.0433589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT007",
+        "name": "Phòng trọ mô phỏng PT007",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT007",
+        "price": 2.6,
+        "area": 22,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7865775,
+          21.0500589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT008",
+        "name": "Phòng trọ mô phỏng PT008",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT008",
+        "price": 3.8,
+        "area": 27,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7816303,
+          21.0438589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT009",
+        "name": "Phòng trọ mô phỏng PT009",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT009",
+        "price": 2.1,
+        "area": 17,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7914194,
+          21.0425589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT010",
+        "name": "Phòng trọ mô phỏng PT010",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT010",
+        "price": 5.2,
+        "area": 34,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7803671,
+          21.0503589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT011",
+        "name": "Phòng trọ mô phỏng PT011",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT011",
+        "price": 2.3,
+        "area": 20,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7888932,
+          21.0518589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT012",
+        "name": "Phòng trọ mô phỏng PT012",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT012",
+        "price": 3.6,
+        "area": 24,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7962614,
+          21.0461589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT013",
+        "name": "Phòng trọ mô phỏng PT013",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT013",
+        "price": 2.7,
+        "area": 21,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.776262,
+          21.0469589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT014",
+        "name": "Phòng trọ mô phỏng PT014",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT014",
+        "price": 3.1,
+        "area": 23,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7972087,
+          21.0428589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT015",
+        "name": "Phòng trọ mô phỏng PT015",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT015",
+        "price": 1.9,
+        "area": 16,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7829986,
+          21.0532589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT016",
+        "name": "Phòng trọ mô phỏng PT016",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT016",
+        "price": 4.1,
+        "area": 30,
+        "status": "occupied",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7743673,
+          21.0436589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT017",
+        "name": "Phòng trọ mô phỏng PT017",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT017",
+        "price": 2.5,
+        "area": 22,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7778409,
+          21.0525589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT018",
+        "name": "Phòng trọ mô phỏng PT018",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT018",
+        "price": 4.5,
+        "area": 29,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7999455,
+          21.0480589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT019",
+        "name": "Phòng trọ mô phỏng PT019",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT019",
+        "price": 1.8,
+        "area": 15,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7853144,
+          21.0388589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT020",
+        "name": "Phòng trọ mô phỏng PT020",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT020",
+        "price": 3.7,
+        "area": 27,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7937352,
+          21.0541589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT021",
+        "name": "Phòng trọ mô phỏng PT021",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT021",
+        "price": 2.9,
+        "area": 21,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7876301,
+          21.0442589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT022",
+        "name": "Phòng trọ mô phỏng PT022",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT022",
+        "price": 3.3,
+        "area": 25,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7771041,
+          21.0415589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT023",
+        "name": "Phòng trọ mô phỏng PT023",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT023",
+        "price": 2.4,
+        "area": 20,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7994192,
+          21.0545589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT024",
+        "name": "Phòng trọ mô phỏng PT024",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT024",
+        "price": 5.8,
+        "area": 38,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7713148,
+          21.0491589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT025",
+        "name": "Phòng trọ mô phỏng PT025",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT025",
+        "price": 2.0,
+        "area": 17,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7905774,
+          21.0555589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT026",
+        "name": "Phòng trọ mô phỏng PT026",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT026",
+        "price": 3.4,
+        "area": 24,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8023665,
+          21.0409589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT027",
+        "name": "Phòng trọ mô phỏng PT027",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT027",
+        "price": 2.6,
+        "area": 22,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7733147,
+          21.0521589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT028",
+        "name": "Phòng trọ mô phỏng PT028",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT028",
+        "price": 4.3,
+        "area": 28,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8037349,
+          21.0449589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT029",
+        "name": "Phòng trọ mô phỏng PT029",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT029",
+        "price": 3.0,
+        "area": 20,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7751041,
+          21.0383589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT030",
+        "name": "Phòng trọ mô phỏng PT030",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT030",
+        "price": 2.7,
+        "area": 23,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7960509,
+          21.0559589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT031",
+        "name": "Phòng trọ mô phỏng PT031",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT031",
+        "price": 4.0,
+        "area": 26,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7800514,
+          21.0458589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT032",
+        "name": "Phòng trọ mô phỏng PT032",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT032",
+        "price": 2.2,
+        "area": 18,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.792472,
+          21.0430589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT033",
+        "name": "Phòng trọ mô phỏng PT033",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT033",
+        "price": 1.7,
+        "area": 16,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7703674,
+          21.0455589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT034",
+        "name": "Phòng trọ mô phỏng PT034",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT034",
+        "price": 2.8,
+        "area": 21,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8047875,
+          21.0394589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT035",
+        "name": "Phòng trọ mô phỏng PT035",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT035",
+        "price": 5.0,
+        "area": 33,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7692096,
+          21.0538589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT036",
+        "name": "Phòng trọ mô phỏng PT036",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT036",
+        "price": 2.5,
+        "area": 20,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7841565,
+          21.0408589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT037",
+        "name": "Phòng trọ mô phỏng PT037",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT037",
+        "price": 3.9,
+        "area": 27,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8065769,
+          21.0526589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT038",
+        "name": "Phòng trọ mô phỏng PT038",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT038",
+        "price": 2.3,
+        "area": 19,
+        "status": "occupied",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7953141,
+          21.0509589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT039",
+        "name": "Phòng trọ mô phỏng PT039",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT039",
+        "price": 3.6,
+        "area": 24,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7669991,
+          21.0444589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT040",
+        "name": "Phòng trọ mô phỏng PT040",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT040",
+        "price": 2.0,
+        "area": 17,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8008928,
+          21.0389589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT041",
+        "name": "Phòng trọ mô phỏng PT041",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT041",
+        "price": 2.7,
+        "area": 22,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7818408,
+          21.0546589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT042",
+        "name": "Phòng trọ mô phỏng PT042",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT042",
+        "price": 3.2,
+        "area": 24,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7707885,
+          21.0411589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT043",
+        "name": "Phòng trọ mô phỏng PT043",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT043",
+        "price": 1.9,
+        "area": 18,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8077348,
+          21.0474589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT044",
+        "name": "Phòng trọ mô phỏng PT044",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT044",
+        "price": 4.7,
+        "area": 31,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7871038,
+          21.0565589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT045",
+        "name": "Phòng trọ mô phỏng PT045",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT045",
+        "price": 2.4,
+        "area": 20,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7662623,
+          21.0504589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT046",
+        "name": "Phòng trọ mô phỏng PT046",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT046",
+        "price": 2.9,
+        "area": 23,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8041559,
+          21.0551589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT047",
+        "name": "Phòng trọ mô phỏng PT047",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT047",
+        "price": 2.1,
+        "area": 18,
+        "status": "available",
+        "busNearby": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7767883,
+          21.0449589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT048",
+        "name": "Phòng trọ mô phỏng PT048",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT048",
+        "price": 3.5,
+        "area": 26,
+        "status": "occupied",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8097347,
+          21.0433589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT049",
+        "name": "Phòng trọ mô phỏng PT049",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT049",
+        "price": 2.6,
+        "area": 21,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7651044,
+          21.0418589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PT050",
+        "name": "Phòng trọ mô phỏng PT050",
+        "address": "Khu vực EPU, Hoàng Quốc Việt · PT050",
+        "price": 3.1,
+        "area": 24,
+        "status": "available",
+        "busNearby": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8089979,
+          21.0538589
+        ]
+      }
+    }
   ]
 }

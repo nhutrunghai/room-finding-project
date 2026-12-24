@@ -1,6 +1,6 @@
 # WebGIS tìm kiếm và phân tích nhà trọ quanh trường đại học
 
-Ứng dụng Leaflet minh họa việc tìm kiếm phòng trọ quanh Đại học Bách khoa – ĐHQG TP.HCM. Người dùng có thể lọc theo từ khóa, giá, diện tích, tình trạng, khoảng cách đến trường và khoảng cách tới trạm xe buýt; xem các lớp điểm, tuyến đường, vùng polygon và heatmap.
+Ứng dụng Leaflet minh họa việc tìm kiếm phòng trọ quanh Trường Đại học Điện lực, Hoàng Quốc Việt, Hà Nội. Người dùng có thể lọc theo từ khóa, giá, diện tích, tình trạng, khoảng cách đến trường và khoảng cách tới trạm xe buýt; xem các lớp điểm, tuyến đường, vùng polygon và heatmap. Địa chỉ trên thẻ mở Google Maps tại tọa độ phòng; popup có liên kết chỉ đường đi bộ. Dữ liệu phòng, giá và giao thông là mô phỏng.
 
 ## Chạy ứng dụng
 
@@ -36,6 +36,9 @@ Nếu máy chưa có thư viện tạo DOCX, cài một lần bằng `python -m 
 - Bật/tắt lớp tuyến xe buýt và polygon khu vực; truy vấn điểm phòng nằm trong polygon.
 - Hiển thị heatmap tương đối cho các phòng mô phỏng còn trống có giá không quá 3 triệu đồng/tháng.
 - Xem tổng số phòng phù hợp, giá trung vị, khoảng cách trung vị tới trường và số phòng trong kết quả cách trạm không quá 300 m. Các chỉ số được tính trên bộ lọc hiện tại.
+- Sắp xếp phòng theo giá thấp, khoảng cách tới trường hoặc diện tích lớn.
+- Chọn tối đa ba phòng để so sánh giá, diện tích, khoảng cách tới trường, tình trạng và gần trạm.
+- Xem biểu đồ phân bố giá của các phòng trong kết quả lọc hiện tại.
 
 ## Dữ liệu và hệ quy chiếu
 

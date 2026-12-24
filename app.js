@@ -1,7 +1,7 @@
 "use strict";
 
-const SCHOOL = [10.7721, 106.6578];
-const SCHOOL_LABEL = "Đại học Bách khoa – ĐHQG TP.HCM";
+const SCHOOL = [21.0468589, 105.7852091];
+const SCHOOL_LABEL = "Trường Đại học Điện lực";
 // GeoJSON/Leaflet positions are EPSG:4326; metric work uses UTM Zone 48N (WGS 84), EPSG:32648.
 proj4.defs("EPSG:32648", "+proj=utm +zone=48 +datum=WGS84 +units=m +no_defs +type=crs");
 const toMetric = (latLng) => proj4("EPSG:4326", "EPSG:32648", [latLng[1], latLng[0]]);
@@ -19,21 +19,23 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
 const schoolIcon = L.divIcon({ className: "custom-pin", html: '<div class="school-marker"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10H3V10Z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20v-7h6v7M3 10l9 7 9-7" stroke="white" stroke-width="1.7" stroke-linejoin="round"/></svg></div>', iconSize: [38, 38], iconAnchor: [19, 19] });
-L.marker(SCHOOL, { icon: schoolIcon, zIndexOffset: 1000 }).addTo(map).bindPopup(`<div class="popup-title">${SCHOOL_LABEL}</div><div class="popup-address">Cơ sở Lý Thường Kiệt · Điểm trung tâm phân tích</div>`);
+L.marker(SCHOOL, { icon: schoolIcon, zIndexOffset: 1000 }).addTo(map).bindPopup(`<div class="popup-title">${SCHOOL_LABEL}</div><div class="popup-address">236 Hoàng Quốc Việt, Hà Nội · Tâm phân tích</div>`);
 
 // Các vị trí trạm dưới đây là dữ liệu minh họa; thay bằng tọa độ khảo sát khi có dữ liệu thật.
 const BUS_STOPS = [
-  { name: "Trạm xe buýt Lý Thường Kiệt", point: [10.7732, 106.6612] },
-  { name: "Trạm xe buýt Tô Hiến Thành", point: [10.7687, 106.6544] },
-  { name: "Trạm xe buýt Thành Thái", point: [10.7773, 106.6688] },
-  { name: "Trạm xe buýt Cách Mạng Tháng 8", point: [10.7692, 106.6485] },
-  { name: "Trạm xe buýt Sư Vạn Hạnh", point: [10.7738, 106.6740] },
-  { name: "Trạm xe buýt Bắc Hải", point: [10.7805, 106.6572] }
+  { name: "Trạm xe buýt mẫu · Hoàng Quốc Việt", point: [21.0479589, 105.7887879] },
+  { name: "Trạm xe buýt mẫu · Nghĩa Tân", point: [21.0434589, 105.7816303] },
+  { name: "Trạm xe buýt mẫu · Nguyễn Văn Huyên", point: [21.0520589, 105.7967877] },
+  { name: "Trạm xe buýt mẫu · Trần Cung", point: [21.0439589, 105.7754199] },
+  { name: "Trạm xe buýt mẫu · Phạm Văn Đồng", point: [21.0485589, 105.8022612] },
+  { name: "Trạm xe buýt mẫu · Đặng Thùy Trâm", point: [21.0552589, 105.7845775] }
 ];
 
 const $ = (selector) => document.querySelector(selector);
 const fmtPrice = (n) => `${Number.isInteger(n) ? n : n.toFixed(1).replace(".", ",")} triệu`;
 const distanceKm = (a, b) => distanceMeters(a, b) / 1000;
+const googleMapsPlaceUrl = (latLng) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${latLng[0]},${latLng[1]}`)}`;
+const googleMapsDirectionsUrl = (latLng) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${latLng[0]},${latLng[1]}`)}&travelmode=walking`;
 const median = (values) => {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -41,6 +43,7 @@ const median = (values) => {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
 let rooms = [];
+const compareIds = new Set();
 let markers = new Map();
 let heatLayer = null;
 let busEnabled = false;
@@ -81,7 +84,8 @@ function roomIcon(room, selected = false) {
 
 function popupContent(room, schoolDistance) {
   const p = room.properties;
-  return `<div class="popup-title">${p.name}</div><div class="popup-address">${p.address}</div><div class="popup-price">${fmtPrice(p.price)}<small> / tháng</small></div><div class="popup-details">${p.area} m² · ${p.status === "available" ? "Còn phòng" : "Đã thuê"}</div><div class="popup-distance">Cách trường ${schoolDistance.toFixed(2)} km${p.busNearby ? " · Gần trạm xe buýt" : ""}</div>`;
+  const point = [room.geometry.coordinates[1], room.geometry.coordinates[0]];
+  return `<div class="popup-title">${p.name}</div><div class="popup-address">${p.address}</div><div class="popup-price">${fmtPrice(p.price)}<small> / tháng</small></div><div class="popup-details">${p.area} m² · ${p.status === "available" ? "Còn phòng" : "Đã thuê"}</div><div class="popup-distance">Cách trường ${schoolDistance.toFixed(2)} km${withinAnyBusBuffer(room) ? " · Gần trạm xe buýt mẫu" : ""}</div><div class="popup-links"><a href="${googleMapsPlaceUrl(point)}" target="_blank" rel="noopener noreferrer">Xem địa điểm</a><a href="${googleMapsDirectionsUrl(point)}" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div>`;
 }
 
 function selectRoom(id, pan = true) {
@@ -93,13 +97,77 @@ function selectRoom(id, pan = true) {
   if (pan) { map.panTo(marker.getLatLng()); marker.openPopup(); }
 }
 
+function roomDistanceKm(room) {
+  const [lng, lat] = room.geometry.coordinates;
+  return distanceKm([lat, lng], SCHOOL);
+}
+
+function sortRooms(items) {
+  const mode = $("#sort-filter").value;
+  return [...items].sort((a, b) => {
+    if (mode === "distance-asc") return roomDistanceKm(a) - roomDistanceKm(b);
+    if (mode === "area-desc") return b.properties.area - a.properties.area || a.properties.price - b.properties.price;
+    return a.properties.price - b.properties.price || roomDistanceKm(a) - roomDistanceKm(b);
+  });
+}
+
+function updatePriceChart(visible) {
+  const bins = [
+    { label: "≤ 2", count: visible.filter((room) => room.properties.price <= 2).length },
+    { label: "2–3", count: visible.filter((room) => room.properties.price > 2 && room.properties.price <= 3).length },
+    { label: "3–4", count: visible.filter((room) => room.properties.price > 3 && room.properties.price <= 4).length },
+    { label: "4–5", count: visible.filter((room) => room.properties.price > 4 && room.properties.price <= 5).length },
+    { label: "> 5", count: visible.filter((room) => room.properties.price > 5).length }
+  ];
+  const peak = Math.max(1, ...bins.map((bin) => bin.count));
+  $("#price-chart-summary").textContent = `${visible.length} phòng theo bộ lọc hiện tại`;
+  $("#price-chart-bars").innerHTML = bins.map((bin) => {
+    const height = bin.count ? Math.max(8, (bin.count / peak) * 100) : 0;
+    return `<div class="price-bar-column" aria-label="${bin.label} triệu: ${bin.count} phòng"><span class="price-bar-count">${bin.count}</span><div class="price-bar-track"><i class="price-bar-fill" style="height:${height}%"></i></div><span class="price-bar-label">${bin.label}</span></div>`;
+  }).join("");
+}
+
+function renderComparePanel() {
+  const selected = [...compareIds].map((id) => rooms.find((room) => room.properties.id === id)).filter(Boolean);
+  const panel = $("#compare-panel");
+  if (!selected.length) {
+    panel.innerHTML = "";
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  panel.innerHTML = `<div class="compare-panel-top"><div><strong>So sánh phòng</strong><span>Đã chọn ${selected.length} / 3</span></div><button class="compare-clear" type="button">Xóa chọn</button></div><div class="compare-chips">${selected.map((room) => `<span class="compare-chip">${room.properties.id}<button type="button" data-remove-compare="${room.properties.id}" aria-label="Bỏ ${room.properties.id}">×</button></span>`).join("")}</div><button class="compare-open" type="button" ${selected.length < 2 ? "disabled" : ""}>So sánh ${selected.length} phòng</button>`;
+  panel.querySelectorAll("[data-remove-compare]").forEach((button) => button.addEventListener("click", () => {
+    compareIds.delete(button.dataset.removeCompare);
+    render();
+  }));
+  panel.querySelector(".compare-clear").addEventListener("click", () => {
+    compareIds.clear();
+    render();
+  });
+  panel.querySelector(".compare-open").addEventListener("click", () => openComparison(selected));
+}
+
+function openComparison(selected) {
+  if (selected.length < 2) return;
+  const rows = [
+    ["Giá thuê", (room) => `${fmtPrice(room.properties.price)} / tháng`],
+    ["Diện tích", (room) => `${room.properties.area} m²`],
+    ["Cách trường", (room) => `${roomDistanceKm(room).toFixed(2)} km`],
+    ["Tình trạng", (room) => room.properties.status === "available" ? "Còn phòng" : "Đã thuê"],
+    ["Gần trạm mẫu ≤ 300 m", (room) => withinAnyBusBuffer(room) ? "Có" : "Không"]
+  ];
+  $("#compare-table-wrap").innerHTML = `<table class="compare-table"><thead><tr><th>Tiêu chí</th>${selected.map((room) => `<th>${room.properties.id}<small>${room.properties.name}</small></th>`).join("")}</tr></thead><tbody>${rows.map(([label, value]) => `<tr><th>${label}</th>${selected.map((room) => `<td>${value(room)}</td>`).join("")}</tr>`).join("")}<tr><th>Địa chỉ mẫu</th>${selected.map((room) => `<td>${room.properties.address}</td>`).join("")}</tr></tbody></table>`;
+  $("#compare-dialog").showModal();
+}
+
 function render() {
   const maxPrice = Number($("#price-range").value);
   const minArea = Number($("#area-filter").value);
   const status = $("#status-filter").value;
   const radiusKm = Number($("#radius-filter").value);
   const query = $("#search").value.trim().toLocaleLowerCase("vi");
-  const visible = rooms.filter((room) => {
+  const visible = sortRooms(rooms.filter((room) => {
     const p = room.properties;
     const point = [room.geometry.coordinates[1], room.geometry.coordinates[0]];
     const matchesQuery = !query || `${p.name} ${p.address} ${p.id}`.toLocaleLowerCase("vi").includes(query);
@@ -107,7 +175,7 @@ function render() {
     const matchesBus = !busEnabled || withinAnyBusBuffer(room);
     const matchesWard = !wardEnabled || !wardRing || pointInPolygon(point, wardRing);
     return p.price <= maxPrice && p.area >= minArea && matchesStatus && matchesQuery && matchesBus && matchesWard && withinSchoolBuffer(room, radiusKm * 1000);
-  });
+  }));
   $("#price-value").textContent = `${fmtPrice(maxPrice)}`;
   $("#price-range").style.background = `linear-gradient(90deg,var(--green) 0%,var(--green) ${(maxPrice - 1) / 9 * 100}%,#e8ece7 ${(maxPrice - 1) / 9 * 100}%)`;
   $("#result-count").textContent = `${visible.length} phòng`;
@@ -128,6 +196,7 @@ function render() {
   $("#stats-context").textContent = visible.length
     ? `Trên ${visible.length} phòng phù hợp · giá ≤ ${fmtPrice(maxPrice)} · ${areaText} · ${statusText} · bán kính ${radiusKm} km${activeSpatialFilters.length ? ` · ${activeSpatialFilters.join(" · ")}` : ""}${queryText}. Giá và khoảng cách là trung vị; gần trạm là số phòng trong 300 m.`
     : "Không có phòng phù hợp với bộ lọc hiện tại; các chỉ số trung vị được để trống.";
+  updatePriceChart(visible);
 
   roomLayer.clearLayers(); markers = new Map();
   for (const room of visible) {
@@ -142,13 +211,24 @@ function render() {
     const p = room.properties;
     const point = [room.geometry.coordinates[1], room.geometry.coordinates[0]];
     const distance = distanceKm(point, SCHOOL);
-    return `<article class="listing-card" data-id="${p.id}" tabindex="0"><div class="listing-top"><span class="listing-name">${p.name}</span><span class="status ${p.status}">${p.status === "available" ? "Còn phòng" : "Đã thuê"}</span></div><div class="listing-address">${p.address}</div><div class="listing-bottom"><span class="listing-price">${fmtPrice(p.price)} <small>/ tháng</small></span><span class="listing-meta"><span>${p.area} m²</span><span>${distance.toFixed(1)} km</span></span></div></article>`;
+    const isCompared = compareIds.has(p.id);
+    const compareDisabled = compareIds.size >= 3 && !isCompared;
+    return `<article class="listing-card" data-id="${p.id}" tabindex="0"><div class="listing-top"><span class="listing-name">${p.name}</span><span class="status ${p.status}">${p.status === "available" ? "Còn phòng" : "Đã thuê"}</span></div><div class="listing-address"><a class="address-link" href="${googleMapsPlaceUrl(point)}" target="_blank" rel="noopener noreferrer" title="Mở vị trí này trong Google Maps">${p.address} ↗</a></div><div class="listing-bottom"><span class="listing-price">${fmtPrice(p.price)} <small>/ tháng</small></span><span class="listing-meta"><span>${p.area} m²</span><span>${distance.toFixed(1)} km</span></span></div><button class="compare-toggle ${isCompared ? "is-compared" : ""}" type="button" data-compare-id="${p.id}" aria-pressed="${isCompared}" ${compareDisabled ? "disabled" : ""}>${isCompared ? "Đã chọn so sánh" : "+ So sánh"}</button></article>`;
   }).join("") : '<div class="empty-state">Không tìm thấy phòng phù hợp.<br>Thử nới bộ lọc hoặc tăng bán kính.</div>';
   document.querySelectorAll(".listing-card").forEach((card) => {
     const activate = () => selectRoom(card.dataset.id);
     card.addEventListener("click", activate);
-    card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); } });
+    card.querySelector(".address-link")?.addEventListener("click", (event) => event.stopPropagation());
+    card.querySelector(".compare-toggle")?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const id = event.currentTarget.dataset.compareId;
+      if (compareIds.has(id)) compareIds.delete(id);
+      else if (compareIds.size < 3) compareIds.add(id);
+      render();
+    });
+    card.addEventListener("keydown", (event) => { if ((event.key === "Enter" || event.key === " ") && !event.target.closest("button, a")) { event.preventDefault(); activate(); } });
   });
+  renderComparePanel();
   updateHeatmap();
 }
 
@@ -191,6 +271,7 @@ function updateSchoolBuffer() {
 $("#price-range").addEventListener("input", render);
 $("#area-filter").addEventListener("change", render);
 $("#status-filter").addEventListener("change", render);
+$("#sort-filter").addEventListener("change", render);
 $("#radius-filter").addEventListener("change", () => { updateSchoolBuffer(); render(); });
 $("#search").addEventListener("input", render);
 $("#bus-toggle").addEventListener("click", (event) => { busEnabled = !busEnabled; event.currentTarget.classList.toggle("active", busEnabled); event.currentTarget.setAttribute("aria-pressed", String(busEnabled)); updateBusAnalysis(); render(); });
@@ -199,10 +280,12 @@ $("#school-focus").addEventListener("click", () => map.flyTo(SCHOOL, 15));
 $("#show-polygon").addEventListener("change", (event) => { if (geometryLayers.ward) event.target.checked ? geometryLayers.ward.addTo(map) : map.removeLayer(geometryLayers.ward); });
 $("#show-lines").addEventListener("change", (event) => { if (geometryLayers.route) event.target.checked ? geometryLayers.route.addTo(map) : map.removeLayer(geometryLayers.route); });
 $("#ward-query").addEventListener("change", (event) => { wardEnabled = event.target.checked; render(); });
-$("#reset").addEventListener("click", () => { $("#search").value = ""; $("#price-range").value = 5; $("#area-filter").value = 0; $("#status-filter").value = "all"; $("#radius-filter").value = 2; busEnabled = false; wardEnabled = false; heatEnabled = false; $("#bus-toggle").classList.remove("active"); $("#bus-toggle").setAttribute("aria-pressed", "false"); $("#ward-query").checked = false; $("#heat-toggle").setAttribute("aria-pressed", "false"); updateBusAnalysis(); updateSchoolBuffer(); render(); });
+$("#reset").addEventListener("click", () => { $("#search").value = ""; $("#price-range").value = 5; $("#area-filter").value = 0; $("#status-filter").value = "all"; $("#radius-filter").value = 2; $("#sort-filter").value = "price-asc"; busEnabled = false; wardEnabled = false; heatEnabled = false; compareIds.clear(); $("#bus-toggle").classList.remove("active"); $("#bus-toggle").setAttribute("aria-pressed", "false"); $("#ward-query").checked = false; $("#heat-toggle").setAttribute("aria-pressed", "false"); updateBusAnalysis(); updateSchoolBuffer(); render(); });
+$("#compare-close").addEventListener("click", () => $("#compare-dialog").close());
+$("#compare-dialog").addEventListener("click", (event) => { if (event.target === $("#compare-dialog")) $("#compare-dialog").close(); });
 document.addEventListener("keydown", (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); $("#search").focus(); } if (event.key === "Escape") { $("#search").value = ""; render(); $("#search").blur(); } });
 
-fetch("data/rooms.geojson").then((response) => { if (!response.ok) throw new Error(`GeoJSON HTTP ${response.status}`); return response.json(); }).then((data) => {
+fetch("data/rooms.geojson?v=20261221-epu").then((response) => { if (!response.ok) throw new Error(`GeoJSON HTTP ${response.status}`); return response.json(); }).then((data) => {
   if (data.type !== "FeatureCollection" || !Array.isArray(data.features)) throw new Error("GeoJSON không có dạng FeatureCollection hợp lệ.");
   rooms = data.features.filter((feature) => feature.geometry?.type === "Point" && Array.isArray(feature.geometry.coordinates) && feature.properties?.id);
   updateSchoolBuffer(); render();
@@ -212,7 +295,7 @@ fetch("data/rooms.geojson").then((response) => { if (!response.ok) throw new Err
   $("#listing-list").innerHTML = '<div class="empty-state">Không tải được GeoJSON. Hãy mở dự án bằng máy chủ cục bộ, ví dụ <code>python -m http.server 8000</code>, rồi vào <code>http://localhost:8000</code>.</div>';
 });
 
-fetch("data/transport-areas.geojson").then((response) => { if (!response.ok) throw new Error(`Geometry GeoJSON HTTP ${response.status}`); return response.json(); }).then((data) => {
+fetch("data/transport-areas.geojson?v=20261221-epu").then((response) => { if (!response.ok) throw new Error(`Geometry GeoJSON HTTP ${response.status}`); return response.json(); }).then((data) => {
   const routes = data.features.filter((feature) => feature.geometry?.type === "LineString");
   const ward = data.features.find((feature) => feature.geometry?.type === "Polygon");
   if (ward) {
