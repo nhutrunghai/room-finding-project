@@ -9,12 +9,27 @@ const distanceMeters = (a, b) => {
   const [ax, ay] = toMetric(a), [bx, by] = toMetric(b);
   return Math.hypot(ax - bx, ay - by);
 };
-const roomLayer = L.layerGroup();
+const roomLayer = L.markerClusterGroup({
+  showCoverageOnHover: false,
+  spiderfyOnMaxZoom: true,
+  zoomToBoundsOnClick: true,
+  maxClusterRadius: 36,
+  iconCreateFunction(cluster) {
+    const count = cluster.getChildCount();
+    return L.divIcon({
+      html: `${pinGraphic}<span aria-label="${count} phòng">${count}</span>`,
+      className: "room-cluster",
+      iconSize: [36, 42],
+      iconAnchor: [18, 41]
+    });
+  }
+});
 const busLayer = L.layerGroup();
-const map = L.map("map", { zoomControl: false, preferCanvas: true }).setView(SCHOOL, 15);
+const map = L.map("map", { zoomControl: false, preferCanvas: true }).setView(SCHOOL, 14);
 const circleLayer = L.layerGroup().addTo(map);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19
 }).addTo(map);
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
@@ -42,9 +57,86 @@ const median = (values) => {
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
+
+function enhanceSelect(select) {
+  if (!select || select.dataset.customized) return;
+  select.dataset.customized = "true";
+  const shell = document.createElement("span");
+  shell.className = "custom-select-shell";
+  select.parentNode.insertBefore(shell, select);
+  shell.appendChild(select);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "custom-select-button";
+  button.setAttribute("aria-haspopup", "listbox");
+  button.setAttribute("aria-expanded", "false");
+  const menu = document.createElement("span");
+  menu.className = "custom-select-menu";
+  menu.setAttribute("role", "listbox");
+  menu.hidden = true;
+
+  const sync = () => {
+    const selected = [...select.options].find((option) => option.value === select.value) ?? select.options[0];
+    button.innerHTML = `<span>${selected?.textContent ?? ""}</span><i aria-hidden="true"></i>`;
+    menu.querySelectorAll("[role=option]").forEach((option) => {
+      option.classList.toggle("selected", option.dataset.value === select.value);
+      option.setAttribute("aria-selected", String(option.dataset.value === select.value));
+    });
+  };
+
+  [...select.options].forEach((option) => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "custom-select-option";
+    item.dataset.value = option.value;
+    item.setAttribute("role", "option");
+    item.textContent = option.textContent;
+    item.addEventListener("click", () => {
+      select.value = option.value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      close();
+    });
+    menu.appendChild(item);
+  });
+
+  const close = () => {
+    menu.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    shell.classList.remove("open");
+  };
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const opening = menu.hidden;
+    document.querySelectorAll(".custom-select-menu").forEach((other) => {
+      other.hidden = true;
+      other.parentElement.classList.remove("open");
+      other.previousElementSibling?.setAttribute("aria-expanded", "false");
+    });
+    menu.hidden = !opening;
+    button.setAttribute("aria-expanded", String(opening));
+    shell.classList.toggle("open", opening);
+  });
+  select.addEventListener("change", sync);
+  shell.append(button, menu);
+  sync();
+}
+
+["#area-filter", "#status-filter", "#radius-filter", "#sort-filter"].forEach((selector) => enhanceSelect($(selector)));
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".custom-select-shell")) {
+    document.querySelectorAll(".custom-select-menu").forEach((menu) => {
+      menu.hidden = true;
+      menu.parentElement.classList.remove("open");
+      menu.previousElementSibling?.setAttribute("aria-expanded", "false");
+    });
+  }
+});
+
 let rooms = [];
 const compareIds = new Set();
 let markers = new Map();
+let selectedRoomId = null;
 let heatLayer = null;
 let busEnabled = false;
 let heatEnabled = false;
@@ -76,10 +168,18 @@ function withinAnyBusBuffer(room) {
   return BUS_STOPS.some((stop) => distanceMeters(point, stop.point) <= 300);
 }
 
+const pinGraphic = `<svg viewBox="0 0 32 39" aria-hidden="true"><path d="M16 37C13 35 2 23 2 16a14 14 0 0 1 28 0c0 7-11 19-14 21Z" fill="currentColor" stroke="white" stroke-width="2.5"/><circle cx="16" cy="15" r="4.4" fill="white"/></svg>`;
+
 function roomIcon(room, selected = false) {
   const status = room.properties.status === "available" ? "available" : "occupied";
   const className = `custom-pin ${status}${selected ? " selected" : ""}`;
-  return L.divIcon({ className, html: `<div class="pin-wrap"><span class="pin-price">${fmtPrice(room.properties.price)}</span><i class="pin-pointer"></i></div>`, iconSize: [86, 42], iconAnchor: [43, 41] });
+  return L.divIcon({
+    className,
+    html: `${pinGraphic}<span class="pin-price" aria-hidden="true">${fmtPrice(room.properties.price)}</span>`,
+    iconSize: [32, 39],
+    iconAnchor: [16, 37],
+    popupAnchor: [0, -32]
+  });
 }
 
 function popupContent(room, schoolDistance) {
@@ -92,9 +192,17 @@ function selectRoom(id, pan = true) {
   const room = rooms.find((item) => item.properties.id === id);
   if (!room) return;
   const marker = markers.get(id);
+  if (!marker) return;
+  if (selectedRoomId !== id) {
+    const previous = rooms.find((item) => item.properties.id === selectedRoomId);
+    if (previous) markers.get(selectedRoomId)?.setIcon(roomIcon(previous));
+  }
+  selectedRoomId = id;
   marker.setIcon(roomIcon(room, true));
   document.querySelectorAll(".listing-card").forEach((card) => card.classList.toggle("selected", card.dataset.id === id));
-  if (pan) { map.panTo(marker.getLatLng()); marker.openPopup(); }
+  if (pan) roomLayer.zoomToShowLayer(marker, () => {
+    if (markers.get(id) === marker) marker.openPopup();
+  });
 }
 
 function roomDistanceKm(room) {
@@ -189,20 +297,13 @@ function render() {
   $("#metric-price").textContent = medianPrice === null ? "—" : `${fmtPrice(medianPrice)}`;
   $("#metric-distance").textContent = medianDistance === null ? "—" : `${medianDistance.toFixed(2)} km`;
   $("#metric-bus").textContent = String(busNearbyCount);
-  const areaText = minArea ? `diện tích ≥ ${minArea} m²` : "mọi diện tích";
-  const statusText = status === "all" ? "mọi tình trạng" : status === "available" ? "còn phòng" : "đã thuê";
-  const activeSpatialFilters = [busEnabled ? "gần trạm ≤ 300 m" : null, wardEnabled ? "trong polygon" : null].filter(Boolean);
-  const queryText = query ? ` · từ khóa “${$("#search").value.trim()}”` : "";
-  $("#stats-context").textContent = visible.length
-    ? `Trên ${visible.length} phòng phù hợp · giá ≤ ${fmtPrice(maxPrice)} · ${areaText} · ${statusText} · bán kính ${radiusKm} km${activeSpatialFilters.length ? ` · ${activeSpatialFilters.join(" · ")}` : ""}${queryText}. Giá và khoảng cách là trung vị; gần trạm là số phòng trong 300 m.`
-    : "Không có phòng phù hợp với bộ lọc hiện tại; các chỉ số trung vị được để trống.";
   updatePriceChart(visible);
 
-  roomLayer.clearLayers(); markers = new Map();
+  roomLayer.clearLayers(); markers = new Map(); selectedRoomId = null;
   for (const room of visible) {
     const p = room.properties;
     const point = [room.geometry.coordinates[1], room.geometry.coordinates[0]];
-    const marker = L.marker(point, { icon: roomIcon(room), keyboard: true }).bindPopup(popupContent(room, distanceKm(point, SCHOOL)), { closeButton: false });
+    const marker = L.marker(point, { icon: roomIcon(room), keyboard: true, title: `${p.name} · ${fmtPrice(p.price)} · ${p.status === "available" ? "Còn phòng" : "Đã thuê"}` }).bindPopup(popupContent(room, distanceKm(point, SCHOOL)));
     marker.on("click", () => selectRoom(p.id, false));
     marker.addTo(roomLayer); markers.set(p.id, marker);
   }
@@ -256,7 +357,6 @@ function updateBusAnalysis() {
 }
 
 function updateSchoolBuffer() {
-  if (radiusCircle) map.removeLayer(radiusCircle);
   const radius = Number($("#radius-filter").value) * 1000;
   const center = toMetric(SCHOOL);
   const ring = [];
@@ -265,7 +365,8 @@ function updateSchoolBuffer() {
     const [lng, lat] = proj4("EPSG:32648", "EPSG:4326", [center[0] + radius * Math.sin(angle), center[1] + radius * Math.cos(angle)]);
     ring.push([lng, lat]);
   }
-  radiusCircle = L.geoJSON({ type: "Feature", properties: { analysis: "buffer", radius_m: radius, crs: "EPSG:32648" }, geometry: { type: "Polygon", coordinates: [ring] } }, { style: { color: "#176347", weight: 3, opacity: .96, fillColor: "#25835f", fillOpacity: .075 }, interactive: false }).addTo(circleLayer);
+  circleLayer.clearLayers();
+  radiusCircle = L.geoJSON({ type: "Feature", properties: { analysis: "buffer", radius_m: radius, crs: "EPSG:32648" }, geometry: { type: "Polygon", coordinates: [ring] } }, { style: { color: "#397fdf", weight: 2, opacity: .9, fillColor: "#62a7ee", fillOpacity: .035 }, interactive: false }).addTo(circleLayer);
 }
 
 $("#price-range").addEventListener("input", render);
@@ -276,10 +377,34 @@ $("#radius-filter").addEventListener("change", () => { updateSchoolBuffer(); ren
 $("#search").addEventListener("input", render);
 $("#bus-toggle").addEventListener("click", (event) => { busEnabled = !busEnabled; event.currentTarget.classList.toggle("active", busEnabled); event.currentTarget.setAttribute("aria-pressed", String(busEnabled)); updateBusAnalysis(); render(); });
 $("#heat-toggle").addEventListener("click", (event) => { heatEnabled = !heatEnabled; event.currentTarget.setAttribute("aria-pressed", String(heatEnabled)); updateHeatmap(); });
-$("#school-focus").addEventListener("click", () => map.flyTo(SCHOOL, 15));
+$("#school-focus").addEventListener("click", () => {
+  if (radiusCircle) map.fitBounds(radiusCircle.getBounds(), { padding: [35, 35] });
+  else map.setView(SCHOOL, 14);
+});
 $("#show-polygon").addEventListener("change", (event) => { if (geometryLayers.ward) event.target.checked ? geometryLayers.ward.addTo(map) : map.removeLayer(geometryLayers.ward); });
 $("#show-lines").addEventListener("change", (event) => { if (geometryLayers.route) event.target.checked ? geometryLayers.route.addTo(map) : map.removeLayer(geometryLayers.route); });
 $("#ward-query").addEventListener("change", (event) => { wardEnabled = event.target.checked; render(); });
+function setupPanelToggle(buttonSelector, paneSelector, collapsedClass, label) {
+  const button = $(buttonSelector);
+  const pane = $(paneSelector);
+  const layout = $(".layout");
+  if (!button || !pane || !layout) return;
+  const sync = (collapsed) => {
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.setAttribute("aria-label", collapsed ? `Hiện ${label}` : `Ẩn ${label}`);
+    button.title = collapsed ? `Hiện ${label}` : `Ẩn ${label}`;
+    button.classList.toggle("is-collapsed", collapsed);
+  };
+  button.addEventListener("click", () => {
+    const collapsed = pane.classList.toggle("is-collapsed");
+    layout.classList.toggle(collapsedClass, collapsed);
+    sync(collapsed);
+    window.setTimeout(() => map.invalidateSize(), 220);
+  });
+  sync(false);
+}
+setupPanelToggle("#toggle-results", ".results-pane", "results-collapsed", "danh sách phòng");
+setupPanelToggle("#toggle-filters", ".filter-pane", "filters-collapsed", "bộ lọc");
 $("#reset").addEventListener("click", () => { $("#search").value = ""; $("#price-range").value = 5; $("#area-filter").value = 0; $("#status-filter").value = "all"; $("#radius-filter").value = 2; $("#sort-filter").value = "price-asc"; busEnabled = false; wardEnabled = false; heatEnabled = false; compareIds.clear(); $("#bus-toggle").classList.remove("active"); $("#bus-toggle").setAttribute("aria-pressed", "false"); $("#ward-query").checked = false; $("#heat-toggle").setAttribute("aria-pressed", "false"); updateBusAnalysis(); updateSchoolBuffer(); render(); });
 $("#compare-close").addEventListener("click", () => $("#compare-dialog").close());
 $("#compare-dialog").addEventListener("click", (event) => { if (event.target === $("#compare-dialog")) $("#compare-dialog").close(); });
