@@ -9,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="style.css?v=20261225-ui10" />
+  <link rel="stylesheet" href="style.css?v=20261227-popup-card-v4" />
 </head>
 <body>
   <header class="topbar">
@@ -28,25 +27,37 @@
       <div class="search-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Tìm tên, mã phòng hoặc địa chỉ..." aria-label="Tìm theo tên, mã phòng hoặc địa chỉ"><kbd>⌘ K</kbd></div>
       <div id="listing-list" class="listing-list" aria-live="polite"></div>
       <section id="compare-panel" class="compare-panel" aria-live="polite"></section>
-      <div class="data-note"><span>ⓘ</span><p><strong>Dữ liệu mô phỏng phục vụ học tập.</strong> Vị trí và thông tin phòng chưa được xác thực ngoài thực tế.</p></div>
+        <div class="data-note"><span>ⓘ</span><p><strong>Dữ liệu lấy trực tiếp từ Backend GIS.</strong> Vị trí và thông tin phòng được trích xuất từ các bài đăng đã xử lý.</p></div>
     </aside>
     <section class="filter-pane" aria-label="Bộ lọc tìm phòng">
       <button id="toggle-filters" class="panel-toggle filters-toggle" type="button" aria-label="Ẩn bộ lọc" aria-expanded="true" title="Ẩn bộ lọc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 9l-3 3 3 3"></path></svg></button>
       <section class="filters">
         <div class="section-heading"><h2>Bộ lọc tìm kiếm</h2><button id="reset" class="text-button">Đặt lại</button></div>
         <p class="filter-help">Tìm theo tên, mã hoặc địa chỉ.</p>
-        <label class="field-label" for="price-range">Ngân sách tối đa <strong id="price-value">5 triệu</strong></label>
-        <input id="price-range" class="range" type="range" min="1" max="10" value="5" step="0.5">
-        <div class="range-caption"><span>1 triệu</span><span>10 triệu+</span></div>
         <div class="filter-grid">
+          <label class="select-wrap"><span>Phân loại tin</span><select id="category-filter"><option value="all">Tất cả</option><option value="rental_offer">Cho thuê phòng</option><option value="sublet">Nhượng phòng</option><option value="roommate">Ở ghép</option><option value="rental_request">Tìm phòng</option><option value="apartment_rental">Cho thuê căn hộ</option><option value="whole_house_rental">Cho thuê nhà</option></select></label>
+          <label class="select-wrap"><span>Khoảng giá thuê</span><select id="price-filter"><option value="all">Không giới hạn</option><option value="0-2">Dưới 2 triệu</option><option value="2-3">2 - 3 triệu</option><option value="3-5">3 - 5 triệu</option><option value="5-7">5 - 7 triệu</option><option value="7-plus">Trên 7 triệu</option></select></label>
           <label class="select-wrap"><span>Diện tích tối thiểu</span><select id="area-filter"><option value="0">Mọi diện tích</option><option value="15">15 m² trở lên</option><option value="20">20 m² trở lên</option><option value="25">25 m² trở lên</option><option value="30">30 m² trở lên</option></select></label>
-          <label class="select-wrap"><span>Tình trạng phòng</span><select id="status-filter"><option value="all">Tất cả</option><option value="available">Còn phòng</option><option value="occupied">Đã thuê</option></select></label>
+          <label class="select-wrap"><span>Tình trạng phòng</span><select id="status-filter"><option value="all">Tất cả</option><option value="available">Còn phòng</option><option value="occupied">Đã thuê</option><option value="unknown">Chưa rõ</option></select></label>
         </div>
+        <details class="attribute-filters">
+          <summary><span>Tiện ích và thông tin phòng</span><small>Chỉ lọc khi bạn chọn</small></summary>
+          <div class="attribute-filter-grid">
+            <label><input type="checkbox" value="furnished" data-attribute-filter> Nội thất</label>
+            <label><input type="checkbox" value="parking" data-attribute-filter> Chỗ để xe</label>
+            <label><input type="checkbox" value="allowsPets" data-attribute-filter> Cho nuôi pet</label>
+            <label><input type="checkbox" value="elevator" data-attribute-filter> Thang máy</label>
+            <label><input type="checkbox" value="washing_machine" data-attribute-filter> Máy giặt</label>
+            <label><input type="checkbox" value="balcony" data-attribute-filter> Ban công</label>
+            <label><input type="checkbox" value="hasPhone" data-attribute-filter> Có số điện thoại</label>
+            <label><input type="checkbox" value="hasDeposit" data-attribute-filter> Có thông tin tiền cọc</label>
+          </div>
+        </details>
       </section>
       <details class="spatial-filters">
         <summary><span>Phân tích khoảng cách</span><small>Vùng đệm trường · trạm xe buýt</small></summary>
         <div class="spatial-filter-body">
-          <section class="analysis-card"><div class="analysis-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.7v4.2m8.3 4.1h-4.2m-4.1 8.3v-4.2m-8.3-4.1h4.2m4.1-4.2 2.6-2.6m.3 9.1 2.4 2.4m-9 0-2.5 2.5m0-12.1 2.4 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></div><div class="analysis-copy"><strong>Trong bán kính</strong><span>Khoảng cách từ trường</span></div><select id="radius-filter" aria-label="Bán kính từ trường"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option><option value="5">5 km</option></select></section>
+          <section class="analysis-card"><div class="analysis-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.7v4.2m8.3 4.1h-4.2m-4.1 8.3v-4.2m-8.3-4.1h4.2m4.1-4.2 2.6-2.6m.3 9.1 2.4 2.4m-9 0-2.5 2.5m0-12.1 2.4 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></div><div class="analysis-copy"><strong>Trong bán kính</strong><span>Khoảng cách từ trường</span></div><select id="radius-filter" aria-label="Bán kính từ trường"><option value="all" selected>Không giới hạn</option><option value="1">1 km</option><option value="2">2 km</option><option value="3">3 km</option><option value="5">5 km</option></select></section>
           <button id="bus-toggle" class="bus-card" aria-pressed="false"><span class="bus-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V17M5 13h14M8 20v-3m8 3v-3M7 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg></span><span class="bus-copy"><strong>Gần trạm xe buýt</strong><small>Trong vòng 300 m</small></span><span class="switch"><i></i></span></button>
         </div>
       </details>
@@ -81,8 +92,7 @@
   </dialog>
   <script src="https://unpkg.com/proj4@2.12.1/dist/proj4.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-  <script src="app.js?v=20261225-ui4"></script>
+    <script type="module" src="app.js?v=20261227-popup-card-v4"></script>
 </body>
 </html>

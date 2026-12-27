@@ -1,6 +1,8 @@
 # WebGIS tìm kiếm và phân tích nhà trọ quanh trường đại học
 
-Ứng dụng Leaflet minh họa việc tìm kiếm phòng trọ quanh Trường Đại học Điện lực, Hoàng Quốc Việt, Hà Nội. Người dùng có thể lọc theo từ khóa, giá, diện tích, tình trạng, khoảng cách đến trường và khoảng cách tới trạm xe buýt; xem các lớp điểm, tuyến đường, vùng polygon và heatmap. Địa chỉ trên thẻ mở Google Maps tại tọa độ phòng; popup có liên kết chỉ đường đi bộ. Dữ liệu phòng, giá và giao thông là mô phỏng.
+Ứng dụng Leaflet/WebGIS tìm kiếm và phân tích phòng trọ quanh Trường Đại học Điện lực, Hoàng Quốc Việt, Hà Nội. Frontend ưu tiên lấy dữ liệu đã xử lý từ Backend GIS qua API, đồng thời có GeoJSON dự phòng để bản demo vẫn chạy khi backend tạm thời không truy cập được.
+
+Người dùng có thể lọc theo từ khóa, loại tin, giá, diện tích, tình trạng, tiện ích, khoảng cách đến trường và khoảng cách tới trạm xe buýt; xem marker, tuyến đường, vùng polygon, buffer và heatmap. Popup phòng hiển thị ảnh, thông tin trích xuất, độ tin cậy AI/GPS, liên kết bài Facebook gốc và chỉ đường Google Maps.
 
 ## Chạy ứng dụng
 
@@ -40,14 +42,16 @@ Nếu máy chưa có thư viện tạo DOCX, cài một lần bằng `python -m 
 - Chọn tối đa ba phòng để so sánh giá, diện tích, khoảng cách tới trường, tình trạng và gần trạm.
 - Xem biểu đồ phân bố giá của các phòng trong kết quả lọc hiện tại.
 
-## Dữ liệu và hệ quy chiếu
+## Nguồn dữ liệu và hệ quy chiếu
 
-- `data/rooms.geojson` có 50 điểm phòng trọ mô phỏng.
-- `data/transport-areas.geojson` có hai tuyến xe buýt dạng `LineString` và một polygon khu vực mô phỏng.
-- Tọa độ trạm xe buýt và điểm trường hiện được khai báo trong `app.js`.
-- Tất cả dữ liệu vị trí chuyên đề hiện là dữ liệu minh họa, chưa được xác minh bằng khảo sát thực địa hoặc nguồn dữ liệu chính thức. Giá thuê và tình trạng phòng không phản ánh tin đăng thực tế.
-- GeoJSON lưu tọa độ EPSG:4326 theo thứ tự `[kinh độ, vĩ độ]`. Ứng dụng chuyển sang WGS 84 / UTM zone 48N (EPSG:32648) để tính khoảng cách theo mét và kiểm tra điểm trong polygon. Lớp nền OpenStreetMap được hiển thị qua Leaflet.
-- Khoảng cách tới trường và trạm là khoảng cách đường chim bay, không phải lộ trình đi bộ. Heatmap chỉ trực quan hóa tương đối các điểm mẫu, không phải ước lượng mật độ thống kê.
+- Nguồn chính: `GET /api/v1/gis/posts?limit=all`, được cấu hình trong `app.js`.
+- Nguồn dự phòng: `data/rooms.geojson` và `data/transport-areas.geojson`.
+- `data/rooms.geojson` có 50 điểm phòng trọ mô phỏng để chạy demo offline.
+- `data/transport-areas.geojson` có các tuyến xe buýt dạng `LineString` và polygon khu vực mô phỏng.
+- Tọa độ trường và danh sách trạm xe buýt minh họa hiện được khai báo trong `app.js`.
+- Dữ liệu GeoJSON trong thư mục `data/` chỉ dùng làm fallback/demo, không đại diện cho vị trí hoặc giá thuê chính thức.
+- GeoJSON lưu tọa độ EPSG:4326 theo thứ tự `[kinh độ, vĩ độ]`. Ứng dụng chuyển sang WGS 84 / UTM zone 48N (EPSG:32648) để tính khoảng cách theo mét và kiểm tra điểm trong polygon.
+- Khoảng cách tới trường và trạm là khoảng cách đường thẳng, chưa phải lộ trình đi bộ theo mạng lưới đường.
 
 ## Cấu trúc dự án
 
@@ -55,8 +59,25 @@ Nếu máy chưa có thư viện tạo DOCX, cài một lần bằng `python -m 
 index.html
 style.css
 app.js
-data/rooms.geojson
-data/transport-areas.geojson
+src/gis/
+  coordinate-transform.js
+  buffer.js
+  point-in-polygon.js
+  spatial-filter.js
+  heatmap.js
+data/
+  rooms.geojson
+  transport-areas.geojson
+media/
+  logoo.webp
+  webgis-overview.png
+  webgis-filtered.png
+  webgis-heatmap.png
+GIS_TECHNIQUES.md
+BAO_CAO.md
+build_report.py
+start.bat
+archive/ban_nhap_chuong/
 ```
 
 Khi thay dữ liệu mẫu bằng dữ liệu thực, cần ghi nguồn và ngày thu thập, xác minh tọa độ/thuộc tính, đồng thời dùng đúng tham số hệ quy chiếu của dữ liệu nguồn.
