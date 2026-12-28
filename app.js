@@ -21,10 +21,14 @@ import { cheapRoomHeatPoints } from "./src/gis/heatmap.js";
 const SCHOOL = [21.0468589, 105.7852091];
 const SCHOOL_LABEL = "Trường Đại học Điện lực";
 const BUS_BUFFER_METERS = 300;
-// GeoJSON/Leaflet positions are EPSG:4326; metric work uses EPSG:32648.
+// Dữ liệu hiển thị dùng EPSG:4326; các phép đo theo mét dùng EPSG:32648.
 defineHanoiProjection(proj4);
 const roomLayer = L.layerGroup();
 /*
+  Từng dùng marker cluster để gom các phòng gần nhau khi thu nhỏ bản đồ.
+  Hiện tại tạm tắt để mỗi phòng được hiển thị trực tiếp bằng một marker riêng,
+  giúp người dùng dễ chọn và xem popup trong lúc thuyết trình.
+
   showCoverageOnHover: false,
   spiderfyOnMaxZoom: true,
   zoomToBoundsOnClick: true,
@@ -63,21 +67,73 @@ const BUS_STOPS = [
 ];
 
 const $ = (selector) => document.querySelector(selector);
+
+/**
+ * Định dạng giá trị tính theo triệu đồng để hiển thị trên giao diện.
+ *
+ * @param {number} n Giá trị giá thuê theo triệu đồng.
+ * @returns {string} Chuỗi đã định dạng, ví dụ `2,5 triệu`.
+ */
 const fmtPrice = (n) => `${Number.isInteger(n) ? n : n.toFixed(1).replace(".", ",")} triệu`;
+
+/**
+ * Tạo nhãn giá; giá bằng 0 được xem là chưa có dữ liệu.
+ *
+ * @param {number} price Giá thuê theo triệu đồng/tháng.
+ * @returns {string} Nhãn giá hiển thị.
+ */
 const roomPriceLabel = (price) => Number(price) > 0 ? fmtPrice(price) : "Chưa rõ giá";
+
+/**
+ * Đổi mã trạng thái trong dữ liệu sang nhãn tiếng Việt.
+ *
+ * @param {string} status Mã trạng thái của phòng.
+ * @returns {string} Nhãn `Còn phòng`, `Đã thuê` hoặc `Chưa rõ`.
+ */
 const roomStatusLabel = (status) => ({
   available: "Còn phòng",
   occupied: "Đã thuê",
   unknown: "Chưa rõ"
 }[status] || "Chưa rõ");
+
+/**
+ * Tạo URL Google Maps để tìm một tọa độ.
+ *
+ * @param {[number, number]} latLng Tọa độ dạng [vĩ độ, kinh độ].
+ * @returns {string} URL tìm kiếm vị trí trên Google Maps.
+ */
 const googleMapsPlaceUrl = (latLng) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${latLng[0]},${latLng[1]}`)}`;
+
+/**
+ * Tạo URL Google Maps chỉ đường đi bộ tới một tọa độ.
+ *
+ * @param {[number, number]} latLng Tọa độ đích dạng [vĩ độ, kinh độ].
+ * @returns {string} URL chỉ đường.
+ */
 const googleMapsDirectionsUrl = (latLng) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${latLng[0]},${latLng[1]}`)}&travelmode=walking`;
+
+/**
+ * Tính trung vị của một danh sách số.
+ *
+ * Trung vị được dùng cho giá và khoảng cách tổng quan vì ít bị ảnh hưởng
+ * bởi một vài phòng có giá hoặc khoảng cách quá khác biệt.
+ *
+ * @param {number[]} values Danh sách số cần tính trung vị.
+ * @returns {number|null} Giá trị trung vị hoặc `null` nếu danh sách rỗng.
+ */
 const median = (values) => {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
+
+/**
+ * Đổi mã lựa chọn giá trong dropdown thành cận dưới và cận trên.
+ *
+ * @param {string} value Mã khoảng giá, ví dụ `2-3` hoặc `7-plus`.
+ * @returns {{min: number|null, max: number|null}} Khoảng giá theo triệu đồng.
+ */
 const parsePriceRange = (value) => {
   if (!value || value === "all") return { min: null, max: null };
   if (value === "7-plus") return { min: 7, max: null };
@@ -85,6 +141,16 @@ const parsePriceRange = (value) => {
   return { min: Number.isFinite(min) ? min : null, max: Number.isFinite(max) ? max : null };
 };
 
+/**
+ * Thay select HTML mặc định bằng dropdown tùy biến của giao diện.
+ *
+ * Select gốc vẫn được giữ lại để lưu giá trị và phát sự kiện `change`.
+ * Dropdown mới chỉ là lớp giao diện, nên phần lọc vẫn đọc giá trị từ
+ * select gốc và không bị phụ thuộc vào CSS của menu tùy biến.
+ *
+ * @param {HTMLSelectElement} select Select cần nâng cấp giao diện.
+ * @returns {void}
+ */
 function enhanceSelect(select) {
   if (!select || select.dataset.customized) return;
   select.dataset.customized = "true";
@@ -208,6 +274,17 @@ let wardEnabled = false;
 
 const pinGraphic = `<svg viewBox="0 0 32 39" aria-hidden="true"><path d="M16 37C13 35 2 23 2 16a14 14 0 0 1 28 0c0 7-11 19-14 21Z" fill="currentColor" stroke="white" stroke-width="2.5"/><circle cx="16" cy="15" r="4.4" fill="white"/></svg>`;
 
+/**
+ * Tạo icon Leaflet cho một phòng trọ.
+ *
+ * Màu marker được CSS quyết định dựa trên trạng thái `available`,
+ * `occupied` hoặc `unknown`. Khi phòng được chọn, lớp `selected` được
+ * thêm vào để làm nổi bật marker trên bản đồ.
+ *
+ * @param {object} room Feature phòng trọ.
+ * @param {boolean} selected Phòng có đang được chọn hay không.
+ * @returns {object} Đối tượng icon dùng bởi Leaflet.
+ */
 function roomIcon(room, selected = false) {
   const status = room.properties.status || "unknown";
   const className = `custom-pin ${status}${selected ? " selected" : ""}`;
@@ -220,6 +297,16 @@ function roomIcon(room, selected = false) {
   });
 }
 
+/**
+ * Escape dữ liệu trước khi chèn vào chuỗi HTML của popup.
+ *
+ * Dữ liệu bài đăng đến từ API hoặc Facebook nên không được chèn trực tiếp
+ * vào HTML. Hàm này thay các ký tự đặc biệt để tránh phá vỡ giao diện
+ * và giảm rủi ro chèn mã HTML ngoài ý muốn.
+ *
+ * @param {*} value Giá trị cần hiển thị.
+ * @returns {string} Chuỗi an toàn để chèn vào HTML.
+ */
 function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -229,6 +316,12 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+/**
+ * Bọc một đoạn path SVG thành icon dùng trong popup.
+ *
+ * @param {string} path Nội dung hình học SVG.
+ * @returns {string} Mã SVG hoàn chỉnh.
+ */
 const popupIcon = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
 const popupIcons = {
   image: popupIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.4"/><path d="m4.5 17 4.4-4.4 3.3 3.3 2.4-2.4 4.9 4.9"/>'),
@@ -239,23 +332,53 @@ const popupIcons = {
   close: popupIcon('<path d="m7 7 10 10M17 7 7 17"/>')
 };
 
+/**
+ * Chuẩn hóa confidence về phần trăm để hiển thị.
+ *
+ * Backend có thể trả confidence theo dạng 0..1 hoặc 0..100. Hàm nhận diện
+ * cả hai dạng và đưa về một số nguyên phần trăm duy nhất.
+ *
+ * @param {number|string} value Giá trị confidence từ API.
+ * @returns {number|null} Phần trăm từ 1 đến 100, hoặc `null` nếu không hợp lệ.
+ */
 function confidencePercent(value) {
   const number = Number(value);
   if (!Number.isFinite(number) || number <= 0) return null;
   return Math.round((number > 1 ? number : number * 100));
 }
 
+/**
+ * Định dạng một số tiền Việt Nam đồng.
+ *
+ * @param {number|string} value Số tiền cần định dạng.
+ * @returns {string} Số tiền có dấu phân cách hoặc `Chưa rõ`.
+ */
 function formatVnd(value) {
   const number = Number(value);
   return Number.isFinite(number) && number > 0 ? `${Math.round(number).toLocaleString("vi-VN")} đ` : "Chưa rõ";
 }
 
+/**
+ * Chuẩn hóa số điện thoại thành nhóm 4-3-3 chữ số để dễ đọc.
+ *
+ * @param {string|number} value Số điện thoại gốc.
+ * @returns {string} Số điện thoại đã định dạng.
+ */
 function formatPhone(value) {
   const digits = String(value ?? "").replace(/\D/g, "");
   if (digits.length === 10) return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
   return String(value ?? "").trim() || "Chưa rõ";
 }
 
+/**
+ * Lấy tối đa 5 URL ảnh duy nhất từ các tệp đính kèm của bài đăng.
+ *
+ * Chỉ giữ URL HTTP/HTTPS và loại ảnh trùng trước khi đưa vào carousel
+ * trong popup.
+ *
+ * @param {object} post Bài đăng có dữ liệu thô trong `raw.attachments`.
+ * @returns {string[]} Danh sách URL ảnh hợp lệ.
+ */
 function popupImages(post) {
   const attachments = Array.isArray(post?.raw?.attachments) ? post.raw.attachments : [];
   return attachments
@@ -265,6 +388,17 @@ function popupImages(post) {
     .slice(0, 5);
 }
 
+/**
+ * Cập nhật ảnh đang hiển thị trong carousel của popup.
+ *
+ * Chỉ số ảnh được tính vòng tròn để nút trước/tiếp theo luôn hoạt động:
+ * đi lùi từ ảnh đầu sẽ quay về ảnh cuối và ngược lại.
+ *
+ * @param {HTMLElement} gallery Khối carousel cần cập nhật.
+ * @param {number} nextIndex Chỉ số ảnh mong muốn.
+ * @param {string[]} images Danh sách URL ảnh.
+ * @returns {void}
+ */
 function updatePopupGallery(gallery, nextIndex, images) {
   if (!gallery || !images?.length) return;
   const index = (nextIndex + images.length) % images.length;
@@ -276,6 +410,12 @@ function updatePopupGallery(gallery, nextIndex, images) {
   gallery.querySelector("[data-gallery-current]")?.replaceChildren(String(index + 1));
 }
 
+/**
+ * Đổi mã tiện ích lưu trong dữ liệu thành nhãn tiếng Việt.
+ *
+ * @param {string} value Mã tiện ích, ví dụ `washing_machine`.
+ * @returns {string} Tên tiện ích dùng trong popup.
+ */
 function amenityLabel(value) {
   const labels = {
     furnished: "Nội thất",
@@ -291,6 +431,21 @@ function amenityLabel(value) {
   return labels[value] || String(value).replaceAll("_", " ");
 }
 
+/**
+ * Tạo toàn bộ nội dung popup cho một phòng trọ.
+ *
+ * Hàm kết hợp dữ liệu thuộc tính, kết quả AI, tọa độ, ảnh và các phép tính
+ * không gian để hiển thị:
+ * - giá, địa chỉ, diện tích và tiện ích;
+ * - khoảng cách tới trường;
+ * - trạng thái gần trạm xe buýt;
+ * - confidence AI/GPS;
+ * - carousel ảnh và liên kết bài Facebook gốc.
+ *
+ * @param {object} room Feature phòng trọ đã được chuẩn hóa.
+ * @param {number} schoolDistance Khoảng cách tới trường, đơn vị kilômét.
+ * @returns {string} Mã HTML của popup.
+ */
 function popupContent(room, schoolDistance) {
   const p = room.properties;
   const point = [room.geometry.coordinates[1], room.geometry.coordinates[0]];
@@ -362,6 +517,16 @@ function popupContent(room, schoolDistance) {
   `;
 }
 
+/**
+ * Chọn một phòng và đồng bộ trạng thái giữa danh sách và bản đồ.
+ *
+ * Marker đang chọn được đổi icon, thẻ danh sách được tô nổi bật. Nếu `pan`
+ * là `true`, bản đồ sẽ di chuyển tới marker và mở popup của marker đó.
+ *
+ * @param {string} id Mã phòng cần chọn.
+ * @param {boolean} pan Có di chuyển bản đồ và mở popup hay không.
+ * @returns {void}
+ */
 function selectRoom(id, pan = true) {
   const room = rooms.find((item) => item.properties.id === id);
   if (!room) return;
@@ -380,10 +545,28 @@ function selectRoom(id, pan = true) {
   }
 }
 
+/**
+ * Tính khoảng cách đường thẳng từ phòng tới trường.
+ *
+ * Hàm dùng hệ UTM EPSG:32648 thông qua `distanceKm`, nên kết quả là
+ * kilômét theo mặt phẳng chiếu, không phải quãng đường đi bộ.
+ *
+ * @param {object} room Feature phòng trọ.
+ * @returns {number} Khoảng cách tới trường, đơn vị kilômét.
+ */
 function roomDistanceKm(room) {
   return distanceKm(proj4, roomPoint(room), SCHOOL);
 }
 
+/**
+ * Tính các nhóm giá và cập nhật biểu đồ cột trên giao diện.
+ *
+ * Dữ liệu biểu đồ được tính lại từ danh sách đã lọc, vì vậy biểu đồ phản ánh
+ * đúng kết quả hiện tại chứ không phải toàn bộ dữ liệu ban đầu.
+ *
+ * @param {Array<object>} visible Danh sách phòng đang hiển thị.
+ * @returns {void}
+ */
 function updatePriceChart(visible) {
   const bins = [
     { label: "≤ 2", count: visible.filter((room) => room.properties.price <= 2).length },
@@ -400,6 +583,14 @@ function updatePriceChart(visible) {
   }).join("");
 }
 
+/**
+ * Vẽ panel so sánh các phòng người dùng đã chọn.
+ *
+ * Panel giới hạn tối đa ba phòng và cung cấp thao tác bỏ chọn từng phòng,
+ * xóa toàn bộ lựa chọn hoặc mở bảng so sánh chi tiết.
+ *
+ * @returns {void}
+ */
 function renderComparePanel() {
   const selected = [...compareIds].map((id) => rooms.find((room) => room.properties.id === id)).filter(Boolean);
   const panel = $("#compare-panel");
@@ -421,6 +612,15 @@ function renderComparePanel() {
   panel.querySelector(".compare-open").addEventListener("click", () => openComparison(selected));
 }
 
+/**
+ * Mở hộp thoại so sánh các phòng đã chọn theo các tiêu chí GIS và thuộc tính.
+ *
+ * Các tiêu chí gồm giá, diện tích, khoảng cách tới trường, trạng thái,
+ * khoảng cách tới trạm xe buýt và địa chỉ.
+ *
+ * @param {Array<object>} selected Danh sách từ hai đến ba phòng.
+ * @returns {void}
+ */
 function openComparison(selected) {
   if (selected.length < 2) return;
   const rows = [
@@ -434,6 +634,20 @@ function openComparison(selected) {
   $("#compare-dialog").showModal();
 }
 
+/**
+ * Chạy lại toàn bộ pipeline lọc và hiển thị của WebGIS.
+ *
+ * Pipeline gồm:
+ * 1. Đọc trạng thái các bộ lọc trên giao diện.
+ * 2. Lọc thuộc tính và không gian bằng `filterRooms`.
+ * 3. Sắp xếp kết quả theo tiêu chí người dùng chọn.
+ * 4. Cập nhật thống kê, danh sách phòng và marker Leaflet.
+ * 5. Cập nhật heatmap và panel so sánh.
+ *
+ * Đây là hàm trung tâm được gọi mỗi khi người dùng thay đổi một bộ lọc.
+ *
+ * @returns {void}
+ */
 function render() {
   const priceRange = parsePriceRange($("#price-filter").value);
   const minArea = Number($("#area-filter").value);
@@ -515,6 +729,16 @@ function render() {
   updateHeatmap(visibleRooms);
 }
 
+/**
+ * Cập nhật lớp heatmap dựa trên danh sách phòng đang hiển thị.
+ *
+ * Lớp heatmap cũ luôn được gỡ trước khi tạo lớp mới để không bị chồng
+ * nhiều lớp sau mỗi lần lọc. Chỉ các phòng còn trống và giá không quá
+ * ngưỡng mặc định mới được đưa vào heatmap.
+ *
+ * @param {Array<object>} sourceRooms Danh sách phòng làm nguồn heatmap.
+ * @returns {void}
+ */
 function updateHeatmap(sourceRooms = visibleRooms) {
   if (heatLayer) map.removeLayer(heatLayer);
   if (!heatEnabled || !sourceRooms.length) return;
@@ -522,6 +746,15 @@ function updateHeatmap(sourceRooms = visibleRooms) {
   heatLayer = L.heatLayer(cheapPoints, { radius: 42, blur: 22, minOpacity: .42, maxZoom: 17, max: 1, gradient: { .15: "#466e9b", .4: "#50a99c", .65: "#f1cf68", 1: "#e15c37" } }).addTo(map);
 }
 
+/**
+ * Vẽ hoặc xóa lớp phân tích gần trạm xe buýt.
+ *
+ * Khi bật, hàm tạo marker cho từng trạm và vòng tròn bán kính 300 m.
+ * Điều kiện lọc thực tế dùng cùng danh sách trạm và bán kính trong
+ * `filterRooms`, nên phần hiển thị và phần truy vấn dùng chung một logic.
+ *
+ * @returns {void}
+ */
 function updateBusAnalysis() {
   busLayer.clearLayers();
   busRadiusLayers.forEach((layer) => map.removeLayer(layer)); busRadiusLayers = [];
@@ -535,6 +768,15 @@ function updateBusAnalysis() {
   busLayer.addTo(map);
 }
 
+/**
+ * Vẽ vùng đệm quanh Trường Đại học Điện lực theo bán kính đã chọn.
+ *
+ * Bán kính trên giao diện tính theo kilômét. Hàm đổi sang mét, tạo vòng
+ * polygon trong hệ UTM rồi chuyển ngược về EPSG:4326 để Leaflet hiển thị.
+ * Khi chọn `Không giới hạn`, lớp buffer được xóa khỏi bản đồ.
+ *
+ * @returns {void}
+ */
 function updateSchoolBuffer() {
   circleLayer.clearLayers();
   radiusCircle = null;
@@ -564,6 +806,20 @@ $("#school-focus").addEventListener("click", () => {
 $("#show-polygon").addEventListener("change", (event) => { if (geometryLayers.ward) event.target.checked ? geometryLayers.ward.addTo(map) : map.removeLayer(geometryLayers.ward); });
 $("#show-lines").addEventListener("change", (event) => { if (geometryLayers.route) event.target.checked ? geometryLayers.route.addTo(map) : map.removeLayer(geometryLayers.route); });
 $("#ward-query").addEventListener("change", (event) => { wardEnabled = event.target.checked; render(); });
+/**
+ * Thiết lập nút đóng/mở một panel của giao diện.
+ *
+ * Sau khi thay đổi kích thước panel, Leaflet cần `invalidateSize` để tính
+ * lại kích thước bản đồ và tránh hiện tượng bản đồ bị lệch hoặc còn vùng
+ * trắng. Hàm này gom toàn bộ thao tác đóng/mở và đồng bộ trạng thái ARIA.
+ *
+ * @param {string} buttonSelector Selector của nút điều khiển.
+ * @param {string} paneSelector Selector của panel.
+ * @param {string} collapsedClass Lớp CSS thay đổi bố cục chính.
+ * @param {string} label Tên panel dùng cho tooltip và aria-label.
+ * @param {boolean} defaultCollapsed Trạng thái đóng mặc định.
+ * @returns {void}
+ */
 function setupPanelToggle(buttonSelector, paneSelector, collapsedClass, label, defaultCollapsed = false) {
   const button = $(buttonSelector);
   const pane = $(paneSelector);
@@ -623,7 +879,27 @@ const GIS_API_BASE = (
   localStorage.getItem("fb-gis-api-base") ||
   defaultGisApiBase
 ).replace(/\/$/, "");
+
+/**
+ * Lấy phần kết quả trích xuất từ một bài đăng.
+ *
+ * Backend có hai vị trí tương thích cho kết quả extraction, nên frontend
+ * thử vị trí mới trước rồi fallback về vị trí cũ.
+ *
+ * @param {object} post Bài đăng trả về từ backend.
+ * @returns {object} Đối tượng extraction hoặc object rỗng.
+ */
 const extractionFromPost = (post) => post.processing?.result?.extraction || post.processing?.extraction || {};
+
+/**
+ * Lấy số dương đầu tiên trong danh sách giá trị ứng viên.
+ *
+ * Dùng khi dữ liệu AI có thể trả cùng một trường ở nhiều dạng hoặc nhiều
+ * vị trí khác nhau. Giá trị 0 và giá trị không phải số được bỏ qua.
+ *
+ * @param {...(number|string)} values Các giá trị cần thử.
+ * @returns {number} Số dương đầu tiên hoặc 0 nếu không có.
+ */
 const numberFrom = (...values) => {
   for (const value of values) {
     const number = Number(value);
@@ -631,6 +907,13 @@ const numberFrom = (...values) => {
   }
   return 0;
 };
+
+/**
+ * Đổi mã category của backend thành nhãn tiếng Việt hiển thị trên bản đồ.
+ *
+ * @param {object} post Bài đăng có `processing.category`.
+ * @returns {string} Nhãn loại tin.
+ */
 const categoryFromPost = (post) => ({
   rental_offer: "Cho thuê phòng",
   rental_request: "Tìm phòng",
@@ -641,11 +924,37 @@ const categoryFromPost = (post) => ({
   shared_room: "Ở ghép",
   room_transfer: "Nhượng phòng"
 }[post.processing?.category] || "Cho thuê phòng");
+
+/**
+ * Chuẩn hóa mã category để bộ lọc so sánh ổn định.
+ *
+ * Một số mã cũ như `shared_room` và `room_transfer` được đưa về mã chung
+ * `roommate` và `sublet`.
+ *
+ * @param {object} post Bài đăng có `processing.category`.
+ * @returns {string} Mã category chuẩn hóa.
+ */
 const categoryKeyFromPost = (post) => ({
   shared_room: "roommate",
   room_transfer: "sublet"
 }[post.processing?.category] || post.processing?.category || "rental_offer");
 
+/**
+ * Chuyển danh sách bài đăng từ API thành FeatureCollection kiểu GeoJSON.
+ *
+ * Đây là cầu nối giữa backend và phần GIS frontend:
+ * - đọc extraction và geocoding;
+ * - lấy latitude/longitude làm Point;
+ * - đổi giá về triệu đồng để lọc trên giao diện;
+ * - gom các thuộc tính như diện tích, tiền cọc, tiện ích, số điện thoại;
+ * - loại bỏ bài không có tọa độ hợp lệ.
+ *
+ * Frontend chỉ đưa các Feature có đủ tọa độ số vào bản đồ, vì marker không
+ * thể vẽ đúng nếu thiếu latitude hoặc longitude.
+ *
+ * @param {Array<object>} posts Danh sách bài đăng từ endpoint GIS.
+ * @returns {Array<object>} Danh sách GeoJSON Feature phòng trọ.
+ */
 function mapApiPostsToRooms(posts) {
   return posts.map((post) => {
     const extraction = extractionFromPost(post);
@@ -695,12 +1004,21 @@ function mapApiPostsToRooms(posts) {
         post
       }
     };
-  }).filter((feature) => (
+}).filter((feature) => (
     Number.isFinite(feature.geometry.coordinates[0]) &&
     Number.isFinite(feature.geometry.coordinates[1])
-  ));
+));
 }
 
+/**
+ * Tải dữ liệu phòng từ backend và fallback về GeoJSON cục bộ khi cần.
+ *
+ * Backend là nguồn chính với endpoint `/api/v1/gis/posts?limit=all`.
+ * Nếu API lỗi, không truy cập được hoặc chưa có bài đủ tọa độ, frontend
+ * dùng `data/rooms.geojson` để bản demo vẫn có dữ liệu hiển thị.
+ *
+ * @returns {Promise<object>} FeatureCollection kèm nguồn `api` hoặc `fallback`.
+ */
 async function loadRooms() {
   try {
     const response = await fetch(`${GIS_API_BASE}/api/v1/gis/posts?limit=all&_=${Date.now()}`, {
