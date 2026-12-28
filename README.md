@@ -16,19 +16,10 @@ Mở <http://localhost:8000> trong trình duyệt. Có thể dùng VS Code Live 
 
 Ứng dụng cần Internet để tải thư viện Leaflet, Proj4js, Leaflet.heat, font chữ và bản đồ nền OpenStreetMap.
 
-## Báo cáo
+## Tài liệu báo cáo
 
-`BAO_CAO.md` là nguồn Markdown chính của toàn bộ báo cáo. Các bản chương trước được lưu trong `archive/ban_nhap_chuong/` để tham khảo; khi chỉnh nội dung báo cáo, hãy sửa `BAO_CAO.md`.
-
-Tạo bản Word có trang bìa, mục lục tự động và ảnh chụp giao diện bằng:
-
-```powershell
-python build_report.py
-```
-
-Lệnh tạo/cập nhật `bao_cao.docx`. Mục lục Word có thể cần cập nhật lần đầu bằng `Ctrl+A`, rồi `F9`.
-
-Nếu máy chưa có thư viện tạo DOCX, cài một lần bằng `python -m pip install python-docx`.
+`BAO_CAO.md` là nguồn Markdown chính của báo cáo. Các bản chương trước được lưu
+trong `archive/ban_nhap_chuong/` để tham khảo.
 
 ## Các chức năng chính
 
@@ -75,7 +66,6 @@ media/
   webgis-heatmap.png
 GIS_TECHNIQUES.md
 BAO_CAO.md
-build_report.py
 start.bat
 archive/ban_nhap_chuong/
 ```

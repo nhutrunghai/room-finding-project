@@ -774,7 +774,6 @@ data/rooms.geojson               50 điểm phòng trọ mô phỏng
 data/transport-areas.geojson     Tuyến buýt và polygon mô phỏng
 media/                           Ảnh chụp giao diện đưa vào báo cáo
 BAO_CAO.md                       Nguồn Markdown chính của toàn báo cáo
-build_report.py                  Tạo DOCX có bìa, mục lục và hình minh họa
 ```
 
 # PHỤ LỤC B. THUẬT NGỮ VÀ VIẾT TẮT
